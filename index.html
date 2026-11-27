@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vila3D · Brindes corporativos impressos em 3D em Vila Velha</title>
+<meta name="description" content="Chaveiros, kits e peças com a marca da sua empresa, impressos em 3D em Vila Velha (ES). Sem molde, com amostra física antes do lote. Do logo ao lote.">
+<meta name="theme-color" content="#16181b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vila3D · Brindes corporativos impressos em 3D">
+<meta property="og:description" content="Chaveiros, kits e peças com a marca da sua empresa. Amostra física antes do lote. Vila Velha, ES.">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20104%20112%22%3E%3Crect%20x%3D%22-4%22%20y%3D%22-0%22%20width%3D%22112%22%20height%3D%22112%22%20rx%3D%2222%22%20fill%3D%22%2316181b%22/%3E%3Cpath%20d%3D%22M5%20104%20H32.5%20L39.5%2041%20H35%20V35%20H41%20V22%20L50%2012.5%20L59%2022%20V35%20H65%20V41%20H60.5%20L67.5%20104%22%20fill%3D%22none%22%20stroke%3D%22%23f2f3f4%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M67.5%20104%20H86%22%20stroke%3D%22%23ff7a1a%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2228%22%20r%3D%225%22%20fill%3D%22%23ff7a1a%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+html{-webkit-text-size-adjust:100%}
+/* VOICE work: site de vendas B2B, parceiro de produção, direto
+   IDEA a mesa da oficina: o bico imprime a marca do cliente camada por camada, e o visitante monta o próprio chaveiro
+   PICTURE topo grafite com a impressora construindo um chaveiro com o nome digitado; configurador ao vivo mais abaixo
+   COLOUR grafite #16181b, laranja PLA #ff7a1a, alumínio #e9ebed, branco
+   TYPE Sora 800 títulos + Inter textos; JetBrains Mono só em especificações
+   LAYOUT laptop: texto à esquerda, cena à direita; seções em colunas; celular empilha título, cena, botões */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181b,#eef0f2);--mute:light-dark(#5a6168,#9aa3ab);--line:light-dark(#e2e5e8,#2a2e33);--panel:light-dark(#f3f4f5,#1a1d21);--al:light-dark(#e9ebed,#1d2024);--or:#ff7a1a;--ord:light-dark(#c75608,#ff9446);--g:#16181b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--g);z-index:60}
+a{color:inherit}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.06}
+h2{font:800 clamp(28px,3.6vw,44px)/1.06 Sora,sans-serif;max-width:20ch}
+h3{font:600 18px/1.25 Sora,sans-serif}
+p{margin:0}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.sub{margin-top:14px;font-size:17px;color:var(--mute);max-width:60ch}
+.mono{font-family:'JetBrains Mono',monospace;font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font:600 16px Sora,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.b-or{background:var(--or);color:var(--g)}
+.b-or:hover{background:#ff8c3a}
+.b-ghost{border-color:#3a3f45;color:#f2f3f4}
+.b-ghost:hover{border-color:#f2f3f4}
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--g) 92%,transparent);backdrop-filter:blur(10px);color:#f2f3f4;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:30px;height:33px}
+.wm{font:800 24px/1 Sora,sans-serif;letter-spacing:-.03em}
+.wm b{color:var(--or)}
+.links{display:flex;gap:26px;font-size:15px}
+.links a{text-decoration:none;color:#c9ced3;transition:color .15s}
+.links a:hover{color:#fff}
+.nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+.prog{position:absolute;left:0;bottom:0;height:2px;background:var(--or);width:0}
+/* hero */
+.hero{background:var(--g);color:#f2f3f4;padding-top:clamp(32px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"t s" "f s";column-gap:clamp(24px,4vw,64px);row-gap:0;align-items:center}
+.hero .wrap>div:first-child{grid-area:t;align-self:end}
+.hero .facts{grid-area:f;align-self:start}
+.hero .scene{grid-area:s}
+.hero h1{font:800 clamp(36px,5vw,60px)/1.03 Sora,sans-serif;max-width:14ch}
+.hero .lead{margin-top:18px;color:#b9c0c6;font-size:18px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px;border-top:1px solid #2c3035;padding-top:20px}
+.facts b{display:block;font:800 22px/1.1 Sora,sans-serif;color:#fff}
+.facts span{font-size:14px;color:#9aa3ab}
+.scene{position:relative;aspect-ratio:1.18/1;border-radius:20px;overflow:hidden;background:#1f2226}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.noz{animation:noz 1.5s ease-in-out infinite alternate}
+@keyframes noz{from{transform:translateX(-118px)}to{transform:translateX(118px)}}
+.cover{transform-box:fill-box;transform-origin:50% 0;animation:build 7s steps(22,end) infinite}
+@keyframes build{0%{transform:scaleY(1)}80%,100%{transform:scaleY(0)}}
+.zax{animation:zax 7s infinite}
+@keyframes zax{0%{transform:translateY(134px);animation-timing-function:steps(22,end)}80%{transform:translateY(2px);animation-timing-function:ease-in-out}88%,100%{transform:translateY(-34px)}}
+.glow{animation:gl 1.5s ease-in-out infinite alternate}
+@keyframes gl{from{opacity:.15}to{opacity:.45}}
+.draw{stroke-dasharray:420;stroke-dashoffset:420;animation:dr 2.4s ease-out .2s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+/* marquee */
+.mq{background:var(--or);color:var(--g);overflow:hidden;white-space:nowrap;padding-block:14px;font:600 17px Sora,sans-serif}
+.mq div{display:inline-flex;gap:40px;padding-right:40px;animation:mq 32s linear infinite}
+.mq span::after{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--g);margin-left:40px;vertical-align:middle;transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-100%)}}
+/* for whom */
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:36px}
+.who div{border-top:3px solid var(--or);padding-top:16px}
+.who p{margin-top:8px;color:var(--mute);font-size:15px}
+.who svg{width:36px;height:36px;margin-bottom:14px}
+/* products */
+.alt{background:var(--al)}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
+.card .art{background:var(--panel);aspect-ratio:16/10;position:relative;overflow:hidden}
+.card .art svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s}
+.card:hover .art svg{transform:scale(1.06) rotate(-2deg)}
+.card .tx{padding:18px 20px 22px}
+.card .tx p{margin-top:8px;color:var(--mute);font-size:15px}
+.card .mono{display:block;margin-top:12px;color:var(--ord)}
+/* configurator */
+.cfg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:36px;align-items:start}
+.stage{background:var(--g);border-radius:20px;position:sticky;top:90px;overflow:hidden}
+.stage .view{aspect-ratio:1.35/1;perspective:900px;display:grid;place-items:center}
+.stage svg.key{width:84%;height:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform:rotateX(14deg) rotateY(-16deg)}
+.stage:hover svg.key{transform:rotateX(0) rotateY(0)}
+.stage .spec{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:14px 20px;border-top:1px solid #2c3035;color:#9aa3ab}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.5vw,28px);display:grid;gap:22px}
+.fl label,.fl .lb{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+input[type=text]{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button:hover{border-color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid var(--panel);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.qty{display:flex;justify-content:space-between;align-items:baseline}
+.qty output{font:800 26px Sora,sans-serif;white-space:nowrap}
+input[type=range]{width:100%;appearance:none;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--or) var(--p,20%),var(--line) var(--p,20%));margin:14px 0 4px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:var(--bg);border:3px solid var(--or);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--bg);border:3px solid var(--or);cursor:pointer}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.est{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.est b{display:block;font:800 22px Sora,sans-serif;white-space:nowrap}
+.est span{font-size:14px;color:var(--mute)}
+.panel .btn{justify-content:center}
+.note{font-size:13px;color:var(--mute)}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:44px;position:relative}
+.track{position:absolute;left:0;right:0;top:27px;height:4px;background:var(--line);border-radius:2px}
+.track i{position:absolute;inset:0 auto 0 0;width:0;background:var(--or);border-radius:2px;transition:width .2s linear}
+.step{position:relative}
+.step .n{width:58px;height:58px;border-radius:50%;background:var(--bg);border:4px solid var(--or);display:grid;place-items:center;margin-bottom:18px;transition:background .3s}
+.step .n svg{width:26px;height:26px}
+.step.on .n{background:var(--or)}
+.step p{margin-top:8px;color:var(--mute);font-size:15px}
+.step .mono{display:block;margin-top:10px;color:var(--ord)}
+/* compare */
+.cmp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:14px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font:600 15px Sora,sans-serif}
+thead th.us{color:var(--ord)}
+td.us{font-weight:600}
+td:first-child{color:var(--mute)}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font:600 17px Sora,sans-serif;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;margin-top:-7px;background:linear-gradient(var(--or),var(--or)) center/14px 3px no-repeat,linear-gradient(var(--or),var(--or)) center/3px 14px no-repeat;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:var(--mute);max-width:62ch}
+/* final */
+.final{background:var(--or);color:var(--g)}
+.final .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.final h2{max-width:16ch}
+.final .sub{color:#3b2312}
+.contact{background:var(--g);color:#f2f3f4;border-radius:18px;padding:24px;display:grid;gap:14px}
+.contact a.row{display:flex;justify-content:space-between;gap:12px;text-decoration:none;padding:12px 0;border-bottom:1px solid #2c3035}
+.contact a.row:hover span:last-child{color:var(--or)}
+.contact .row span:first-child{color:#9aa3ab}
+.contact .row span:last-child{font-weight:600;white-space:nowrap}
+footer{background:var(--g);color:#9aa3ab;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer .band{padding-block:28px}
+@media(max-width:960px){.links{display:none}.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "s" "f";row-gap:28px}.hero .facts{margin-top:0}.cfg,.cfg,.cmp,.faq,.final .wrap{grid-template-columns:minmax(0,1fr)}.who{grid-template-columns:repeat(2,minmax(0,1fr))}.prods{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{position:relative;top:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.track{display:none}}
+@media(max-width:600px){.prods,.steps{grid-template-columns:minmax(0,1fr)}.facts b{font-size:18px}table{font-size:13px}th,td{padding:10px 6px}.nav .btn{padding:0 12px;font-size:13px}.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.cover{transform:scaleY(0)}.zax{transform:translateY(-34px)}html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="#topo" id="navBrand"></a>
+    <div class="links"><a href="#produtos">Produtos</a><a href="#monte">Monte seu chaveiro</a><a href="#processo">Como funciona</a><a href="#duvidas">Dúvidas</a></div>
+    <a class="btn b-or" href="#contato">Pedir orçamento</a>
+  </div>
+  <div class="prog" id="prog"></div>
+</nav>
+
+<header class="band hero" id="topo">
+  <div class="wrap">
+    <div>
+      <h1>Brindes com a marca da sua empresa, impressos em 3D</h1>
+      <p class="lead">Chaveiros, kits e peças sob medida para eventos, endomarketing e clientes. Você aprova uma amostra física antes de produzirmos o lote.</p>
+      <div class="cta">
+        <a class="btn b-or" href="#monte">Monte seu chaveiro</a>
+        <a class="btn b-ghost" href="#contato">Falar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="facts">
+        <div><b>Sem molde</b><span>arte muda sem custo extra</span></div>
+        <div><b>Amostra antes</b><span>você aprova a peça real</span></div>
+        <div><b>50 a 2.000 un</b><span>lotes pequenos ou grandes</span></div>
+    </div>
+    <div class="scene" id="scene" role="img" aria-label="Impressora 3D imprimindo um chaveiro laranja com o nome de uma empresa"></div>
+  </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div id="mq1"></div><div id="mq2"></div></div>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Feito para quem precisa entregar o brinde no dia certo</h2>
+    <p class="sub">Você manda o logo, a quantidade e a data. A gente cuida do modelo, da amostra e do lote.</p>
+    <div class="who" id="who"></div>
+  </div>
+</section>
+
+<section class="band alt" id="produtos">
+  <div class="wrap">
+    <h2>O que produzimos</h2>
+    <p class="sub">Tudo modelado a partir da sua marca. Se a peça que você imagina não está aqui, mande a ideia que a gente estuda.</p>
+    <div class="prods" id="prods"></div>
+  </div>
+</section>
+
+<section class="band" id="monte">
+  <div class="wrap">
+    <h2>Monte seu chaveiro e veja como fica</h2>
+    <p class="sub">Escolha formato, cor e quantidade. No fim, mandamos tudo pronto para o WhatsApp e você recebe o orçamento.</p>
+    <div class="cfg">
+      <div class="stage">
+        <div class="view" id="view"></div>
+        <div class="spec mono" id="spec"></div>
+      </div>
+      <form class="panel" id="form" autocomplete="off">
+        <div class="fl"><label for="nome">Nome ou marca da empresa</label><input type="text" id="nome" maxlength="18" value="MARÉS"></div>
+        <div class="fl"><span class="lb" id="lbF">Formato</span><div class="seg" id="fmt" role="group" aria-labelledby="lbF"></div></div>
+        <div class="fl"><span class="lb" id="lbC">Cor do filamento: <span id="corNome"></span></span><div class="sw" id="cor" role="group" aria-labelledby="lbC"></div></div>
+        <div class="fl"><span class="lb" id="lbA">Acabamento do logo</span><div class="seg" id="acb" role="group" aria-labelledby="lbA"></div></div>
+        <div class="fl">
+          <div class="qty"><label for="qtd" style="margin:0">Quantidade</label><output id="qtdOut" for="qtd"></output></div>
+          <input type="range" id="qtd" min="0" max="7" step="1" value="2" aria-describedby="qtdOut">
+          <div class="ticks"><span>50</span><span>500</span><span>2.000</span></div>
+        </div>
+        <div class="est">
+          <div><b id="prazo"></b><span>prazo estimado após aprovar a amostra</span></div>
+          <div><b id="amostra">3 dias úteis</b><span>para a amostra física chegar</span></div>
+        </div>
+        <a class="btn b-or" id="wa" href="#">Enviar para orçamento no WhatsApp</a>
+        <p class="note">Prazos e quantidades são exemplos até a tabela oficial sair. O valor depende do tamanho e da arte, e vem no orçamento.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="processo">
+  <div class="wrap">
+    <h2>Do logo ao lote, em quatro passos</h2>
+    <p class="sub">Você fala com uma pessoa só, do primeiro contato à entrega.</p>
+    <div class="steps" id="steps"><div class="track"><i id="trk"></i></div></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cmp">
+    <div>
+      <h2>Por que imprimir em 3D em vez de comprar de catálogo</h2>
+      <p class="sub">Brinde de catálogo é igual ao de todo mundo. Injeção plástica só compensa em dezenas de milhares de peças, porque exige molde. A impressão 3D fica no meio: peça exclusiva, sem molde, em lotes do tamanho do seu evento.</p>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th></th><th class="us">Impressão 3D Vila3D</th><th>Catálogo</th><th>Injeção</th></tr></thead>
+        <tbody id="cmp"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="duvidas">
+  <div class="wrap faq">
+    <div>
+      <h2>Perguntas que todo comprador faz</h2>
+      <p class="sub">Não achou a sua? Pergunta direto no WhatsApp, respondemos no mesmo dia útil.</p>
+    </div>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<section class="band final" id="contato">
+  <div class="wrap">
+    <div>
+      <h2>Me conta quantidade, data e manda o logo</h2>
+      <p class="sub">Com isso a gente devolve o orçamento e o prazo da amostra. Atendemos empresas de toda a Grande Vitória e enviamos para o resto do Brasil.</p>
+    </div>
+    <div class="contact">
+      <a class="row" href="https://wa.me/5527999990000"><span>WhatsApp</span><span>(27) 99999-0000</span></a>
+      <a class="row" href="mailto:contato@vila3d.com.br"><span>E-mail</span><span>contato@vila3d.com.br</span></a>
+      <a class="row" href="https://instagram.com/"><span>Instagram</span><span>@vila3d</span></a>
+      <p class="note" style="color:#9aa3ab">📍 Vila Velha, ES · contatos acima são de exemplo</p>
+    </div>
+  </div>
+</section>
+
+<footer><div class="band"><div class="wrap"><span id="footBrand"></span><span>Brindes corporativos impressos em 3D · Do logo ao lote.</span></div></div></footer>
+
+<script>
+{
+const O='#ff7a1a',G='#16181b',A='#e9ebed';
+const mark=(ink,acc,anim)=>`<svg viewBox="0 0 104 112" aria-hidden="true"><circle cx="50" cy="28" r="13" fill="${acc}" opacity=".18"/><path class="${anim?'draw':''}" d="M5 104 H32.5 L39.5 41 H35 V35 H41 V22 L50 12.5 L59 22 V35 H65 V41 H60.5 L67.5 104" fill="none" stroke="${ink}" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M67.5 104 H86" stroke="${acc}" stroke-width="6.5" stroke-linecap="round"/><circle cx="50" cy="28" r="4.6" fill="${acc}"/><rect x="83" y="79" width="18" height="10" rx="2" fill="${ink}"/><path d="M85.5 89 H98.5 L93.6 97.5 H90.4Z" fill="${ink}"/><path d="M92 97.5 V101" stroke="${acc}" stroke-width="3.4" stroke-linecap="round"/></svg>`;
+const wm=`<span class="wm">vila3d<b>_</b></span>`;
+document.getElementById('navBrand').innerHTML=mark('#f2f3f4',O,true)+wm;
+document.getElementById('footBrand').innerHTML=`<span class="wm" style="font-size:18px;color:#f2f3f4">vila3d<b>_</b></span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* estado do chaveiro */
+const COR=[['Laranja PLA','#ff7a1a','#16181b'],['Grafite','#2b2f34','#ff7a1a'],['Branco','#f4f5f6','#16181b'],['Azul mar','#1f6fb2','#ffffff'],['Verde','#2f9e6b','#ffffff'],['Amarelo','#ffd23f','#16181b']];
+const FMT=[['ret','Retângulo'],['pill','Cápsula'],['tag','Etiqueta']];
+const ACB=[['rel','Em relevo'],['vaz','Vazado']];
+const QT=[50,100,200,300,500,1000,1500,2000];
+const S={nome:'MARÉS',fmt:'ret',cor:0,acb:'rel',q:2};
+
+function shape(f,x,y,w,h){
+  if(f==='pill')return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}"/>`;
+  if(f==='tag')return `<path d="M${x+h*.42} ${y} H${x+w-14} Q${x+w} ${y} ${x+w} ${y+14} V${y+h-14} Q${x+w} ${y+h} ${x+w-14} ${y+h} H${x+h*.42} L${x} ${y+h/2}Z"/>`;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22"/>`;
+}
+/* chaveiro: x,y,w,h; retorna svg interno */
+function keyArt(id,x,y,w,h,opt){
+  const c=COR[opt.cor],nm=esc(opt.nome.trim()||'SUA MARCA');
+  const fs=Math.min(h*.3,(w-h*.95)/(Math.max(nm.length,4)*.66));
+  const hx=x+h*.36,hy=y+h/2,tx=x+h*.72;
+  const textFill=opt.acb==='vaz'?'#1f2226':c[2];
+  let lay='';for(let i=1;i<h/5;i++)lay+=`<path d="M${x} ${y+i*5} H${x+w}" stroke="#000" stroke-opacity=".09"/>`;
+  return `<defs><clipPath id="${id}c">${shape(opt.fmt,x,y,w,h)}</clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+  <g fill="#000" opacity=".35" transform="translate(6 10)">${shape(opt.fmt,x,y,w,h)}</g>
+  <g clip-path="url(#${id}c)"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c[1]}"/>${lay}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}g)"/></g>
+  <circle cx="${hx}" cy="${hy}" r="${h*.12}" fill="#1f2226"/><circle cx="${hx}" cy="${hy}" r="${h*.12}" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="3"/>
+  <path d="M${hx-h*.12} ${hy} C${x-h*.4} ${hy-h*.1} ${x-h*.55} ${hy+h*.5} ${x-h*.2} ${hy+h*.75}" fill="none" stroke="#b9c0c6" stroke-width="${h*.045}" stroke-linecap="round"/>
+  ${opt.acb==='rel'?`<text x="${tx+1.5}" y="${hy+fs*.36+2}" font-family="Sora,sans-serif" font-weight="800" font-size="${fs}" fill="#000" opacity=".22" letter-spacing="-1">${nm}</text>`:''}
+  <text x="${tx}" y="${hy+fs*.36}" font-family="Sora,sans-serif" font-weight="800" font-size="${fs}" fill="${textFill}" letter-spacing="-1">${nm}</text>`;
+}
+
+/* cena do topo */
+function hero(){
+  document.getElementById('scene').innerHTML=`<svg viewBox="0 0 520 440" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="bed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f34"/><stop offset="1" stop-color="#17191c"/></linearGradient></defs>
+  <rect width="520" height="440" fill="#1f2226"/>
+  <path d="M0 322 H520 V440 H0Z" fill="url(#bed)"/>
+  <g stroke="#fff" stroke-opacity=".05">${Array.from({length:16},(_,i)=>`<path d="M${i*40} 322 L${i*40-70} 440"/>`).join('')}</g>
+  <ellipse cx="275" cy="328" rx="140" ry="9" fill="#000" opacity=".35"/>
+  ${keyArt('h',150,196,250,120,S)}
+  <rect class="cover" x="138" y="190" width="274" height="132" fill="#1f2226"/>
+  <g class="zax"><rect x="34" y="36" width="452" height="14" rx="7" fill="#33383e"/><rect x="34" y="36" width="452" height="4" rx="2" fill="#41474e"/><g class="noz"><rect x="240" y="50" width="70" height="78" rx="6" fill="#3a3f45"/><rect x="250" y="66" width="50" height="8" rx="4" fill="${O}"/><rect x="255" y="128" width="40" height="32" rx="3" fill="#c9ced3"/><path d="M262 160 H288 L279 178 H271Z" fill="#e1e5e8"/><path d="M275 178 V188" stroke="${O}" stroke-width="4" stroke-linecap="round"/><circle class="glow" cx="275" cy="188" r="12" fill="${O}"/></g></g>
+  <text x="34" y="404" font-family="JetBrains Mono,monospace" font-size="13" fill="#9aa3ab">LOTE 0412 · ${esc(COR[S.cor][0].toUpperCase())} · ${QT[S.q]} UN · AMOSTRA APROVADA</text>
+  </svg>`;
+}
+
+/* configurador */
+const view=document.getElementById('view');
+function render(){
+  view.innerHTML=`<svg class="key" viewBox="0 0 440 220" role="img" aria-label="Prévia do chaveiro">${keyArt('k',90,40,320,150,S)}</svg>`;
+  const q=QT[S.q];
+  document.getElementById('spec').innerHTML=`<span>${S.fmt==='pill'?'64 × 26':S.fmt==='tag'?'62 × 30':'60 × 28'} mm · PLA · ${S.acb==='rel'?'relevo 1 mm':'logo vazado'}</span><span>${q.toLocaleString('pt-BR')} un</span>`;
+  document.getElementById('qtdOut').textContent=q.toLocaleString('pt-BR')+' un';
+  document.getElementById('corNome').textContent=COR[S.cor][0];
+  const dias=q<=100?5:q<=300?7:q<=500?10:q<=1000?15:20;
+  document.getElementById('prazo').textContent=dias+' dias úteis';
+  const r=document.getElementById('qtd');r.style.setProperty('--p',(S.q/7*100)+'%');
+  const msg=`Olá! Quero orçamento de chaveiro personalizado.\nEmpresa: ${S.nome||'-'}\nFormato: ${FMT.find(f=>f[0]===S.fmt)[1]}\nCor: ${COR[S.cor][0]}\nAcabamento: ${ACB.find(a=>a[0]===S.acb)[1]}\nQuantidade: ${q} un\nVou enviar o logo em seguida.`;
+  document.getElementById('wa').href='https://wa.me/5527999990000?text='+encodeURIComponent(msg);
+  document.querySelectorAll('#fmt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.fmt));
+  document.querySelectorAll('#acb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.acb));
+  document.querySelectorAll('#cor button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.cor));
+  hero();
+}
+document.getElementById('fmt').innerHTML=FMT.map(f=>`<button type="button" data-v="${f[0]}">${f[1]}</button>`).join('');
+document.getElementById('acb').innerHTML=ACB.map(f=>`<button type="button" data-v="${f[0]}">${f[1]}</button>`).join('');
+document.getElementById('cor').innerHTML=COR.map((c,i)=>`<button type="button" data-v="${i}" style="background:${c[1]}" aria-label="${c[0]}" title="${c[0]}"></button>`).join('');
+document.getElementById('fmt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.fmt=b.dataset.v;render()}});
+document.getElementById('acb').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.acb=b.dataset.v;render()}});
+document.getElementById('cor').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.cor=+b.dataset.v;render()}});
+document.getElementById('nome').addEventListener('input',e=>{S.nome=e.target.value;render()});
+document.getElementById('qtd').addEventListener('input',e=>{S.q=+e.target.value;render()});
+document.getElementById('form').addEventListener('submit',e=>e.preventDefault());
+
+/* faixa */
+const MQ=['Chaveiros com logo','Kits de onboarding','Brindes de feira','Troféus de convenção','Displays de balcão','Peças para estande','Lembranças de evento','Miniaturas de produto'];
+document.getElementById('mq1').innerHTML=document.getElementById('mq2').innerHTML=MQ.map(t=>`<span>${t}</span>`).join('');
+
+/* para quem */
+const ic=d=>`<svg viewBox="0 0 36 36" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${d}<circle cx="29" cy="7" r="3.5" fill="${O}" stroke="none"/></svg>`;
+const WHO=[
+ [ic('<circle cx="14" cy="12" r="5"/><path d="M4 31c0-6 4.5-10 10-10s10 4 10 10"/>'),'RH e endomarketing','Kit de boas-vindas, datas comemorativas e reconhecimento de equipe.'],
+ [ic('<path d="M5 30V14l11-8 11 8v16"/><path d="M12 30v-9h8v9"/>'),'Marketing e eventos','Brinde de feira, convenção e lançamento, entregue antes do evento.'],
+ [ic('<rect x="5" y="9" width="24" height="18" rx="3"/><path d="M5 15h24M11 9V6M23 9V6"/>'),'Agências','Produção terceirizada com sua arte e sem nossa marca no brinde.'],
+ [ic('<path d="M6 12h22l-2 16H8z"/><path d="M12 12a5 5 0 0 1 10 0"/>'),'Comércio local','Chaveiros e displays para lojas, clínicas e restaurantes da região.']];
+document.getElementById('who').innerHTML=WHO.map(w=>`<div>${w[0]}<h3>${w[1]}</h3><p>${w[2]}</p></div>`).join('');
+
+/* produtos */
+const bg='var(--panel)';
+const P=[
+ ['Chaveiros com logo','O brinde que fica no bolso do cliente. Relevo, vazado ou duas cores.','a partir de 50 un',
+  `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">${keyArt('p1',70,52,190,90,{nome:'NORTE',fmt:'ret',cor:0,acb:'rel'})}</svg>`],
+ ['Kits de onboarding','Caixa com chaveiro, suporte de celular e cartão com o nome de cada pessoa.','a partir de 20 kits',
+  `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><ellipse cx="160" cy="172" rx="110" ry="9" fill="#000" opacity=".12"/><path d="M60 80 L160 56 L260 80 L160 104Z" fill="#2b2f34"/><path d="M60 80 L160 104 V170 L60 146Z" fill="${G}"/><path d="M260 80 L160 104 V170 L260 146Z" fill="#23272b"/><path d="M110 68 L210 92 V104 L110 80Z" fill="${O}"/><path d="M210 92 V158 L198 161 V95Z" fill="${O}"/><g transform="translate(78 108) skewY(14) scale(.3)">${mark('#f2f3f4',O).replace(/<\/?svg[^>]*>/g,'')}</g></svg>`],
+ ['Troféus e prêmios','Reconhecimento de vendas, campeonatos internos e convenções.','peças únicas ou em série',
+  `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><ellipse cx="160" cy="180" rx="70" ry="7" fill="#000" opacity=".12"/><rect x="118" y="150" width="84" height="28" rx="4" fill="${G}"/><rect x="146" y="118" width="28" height="34" fill="#2b2f34"/><path d="M120 34 H200 V70 C200 98 182 118 160 118 C138 118 120 98 120 70Z" fill="${O}"/><path d="M200 46 H222 C222 76 210 86 198 88M120 46 H98 C98 76 110 86 122 88" fill="none" stroke="${O}" stroke-width="7"/><path d="M134 40 V70 C134 86 144 98 152 102" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/><text x="160" y="169" text-anchor="middle" font-family="Sora" font-weight="800" font-size="13" fill="#f2f3f4">TOP 2027</text></svg>`],
+ ['Displays de balcão','Placa com QR code, Pix ou cardápio, com a cor e o logo da marca.','a partir de 10 un',
+  `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><ellipse cx="160" cy="176" rx="90" ry="8" fill="#000" opacity=".12"/><path d="M96 168 L118 40 H202 L224 168Z" fill="${G}"/><rect x="128" y="58" width="64" height="64" rx="6" fill="#f2f3f4"/>${Array.from({length:36},(_,i)=>((i*7+3)%5<2)?`<rect x="${134+(i%6)*9}" y="${64+Math.floor(i/6)*9}" width="7" height="7" fill="${G}"/>`:'').join('')}<rect x="134" y="64" width="16" height="16" fill="none" stroke="${G}" stroke-width="4"/><rect x="170" y="64" width="16" height="16" fill="none" stroke="${G}" stroke-width="4"/><rect x="134" y="100" width="16" height="16" fill="none" stroke="${G}" stroke-width="4"/><rect x="128" y="134" width="64" height="12" rx="6" fill="${O}"/></svg>`],
+ ['Peças para estande','Letreiros, logos em volume e suportes de produto para feiras.','sob medida',
+  `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect x="40" y="150" width="240" height="14" rx="3" fill="#2b2f34"/><g transform="translate(6 6)" fill="#000" opacity=".15"><text x="160" y="140" text-anchor="middle" font-family="Sora" font-weight="800" font-size="74" letter-spacing="-4">ACME</text></g><text x="160" y="140" text-anchor="middle" font-family="Sora" font-weight="800" font-size="74" fill="${O}" letter-spacing="-4">ACME</text><path d="M60 146 H260" stroke="#fff" stroke-opacity=".3" stroke-width="2"/></svg>`],
+ ['Miniaturas e mascotes','A embalagem, o produto ou o mascote da empresa em escala de mesa.','a partir de 30 un',
+  `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><ellipse cx="160" cy="174" rx="64" ry="8" fill="#000" opacity=".14"/><path d="M118 170 Q112 110 160 96 Q208 110 202 170Z" fill="${O}"/><circle cx="160" cy="80" r="38" fill="${O}"/><path d="M128 62 L118 34 L146 50Z M192 62 L202 34 L174 50Z" fill="${O}"/><circle cx="146" cy="78" r="6" fill="${G}"/><circle cx="174" cy="78" r="6" fill="${G}"/><path d="M152 94 Q160 100 168 94" fill="none" stroke="${G}" stroke-width="4" stroke-linecap="round"/><path d="M134 130 Q160 142 186 130" fill="none" stroke="#000" stroke-opacity=".15" stroke-width="6"/><path d="M128 66 Q136 52 150 48" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/></svg>`]];
+document.getElementById('prods').innerHTML=P.map(p=>`<article class="card"><div class="art">${p[3]}</div><div class="tx"><h3>${p[0]}</h3><p>${p[1]}</p><span class="mono">${p[2]}</span></div></article>`).join('');
+
+/* processo */
+const si=d=>`<svg viewBox="0 0 26 26" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ST=[
+ [si('<path d="M4 6h18v12H9l-5 4z"/>'),'Briefing','Você manda logo, quantidade, data do evento e onde entregar.','orçamento no mesmo dia útil'],
+ [si('<path d="M13 3l9 5v10l-9 5-9-5V8z"/><path d="M4 8l9 5 9-5M13 13v10"/>'),'Arte e modelo 3D','Adaptamos a marca para a peça e mandamos a prévia para aprovar.','1 a 2 dias úteis'],
+ [si('<path d="M5 13l5 5L21 7"/>'),'Amostra física','Você recebe a peça real, confere cor, tamanho e acabamento.','cerca de 3 dias úteis'],
+ [si('<rect x="3" y="8" width="20" height="14" rx="2"/><path d="M8 8V5h10v3M3 14h20"/>'),'Lote e entrega','Produzimos, conferimos peça por peça e entregamos embalado.','5 a 20 dias úteis']];
+document.getElementById('steps').insertAdjacentHTML('beforeend',ST.map(s=>`<div class="step"><div class="n">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p><span class="mono">${s[3]}</span></div>`).join(''));
+
+/* comparação */
+const CMP=[['Exclusividade','Peça feita para sua marca','Modelo genérico com logo','Peça exclusiva'],['Custo de molde','Nenhum','Nenhum','Alto, pago antes'],['Lote que compensa','50 a 2.000 un','Qualquer','10.000 un ou mais'],['Mudar a arte','Na próxima tiragem, sem custo','Limitado ao modelo','Novo molde'],['Amostra real antes','Sim, em dias','Às vezes','Semanas']];
+document.getElementById('cmp').innerHTML=CMP.map(r=>`<tr><td>${r[0]}</td><td class="us">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+
+/* dúvidas */
+const FAQ=[['Qual o pedido mínimo?','Para chaveiros, a partir de 50 unidades. Kits e peças maiores podem ter mínimo menor. Para protótipo ou peça única, fale com a gente.'],['Quanto tempo leva?','Depende da quantidade. Como referência, 300 chaveiros ficam prontos em cerca de 7 dias úteis depois que você aprova a amostra. Se o evento tem data, avise logo no primeiro contato.'],['Preciso ter o logo em vetor?','Ajuda, mas não é obrigatório. Se você tiver só um PNG, a gente redesenha para a impressão e manda para você aprovar.'],['Que materiais vocês usam?','Principalmente PLA, um plástico de origem vegetal, e PETG quando a peça precisa de mais resistência. Temos várias cores e combinamos duas cores na mesma peça.'],['Vocês entregam fora de Vila Velha?','Entregamos na Grande Vitória e enviamos por transportadora para o resto do Brasil.'],['A Vila3D aparece no brinde?','Só se você quiser. Para agências e revendas, o brinde sai apenas com a marca do cliente.']];
+document.getElementById('faq').innerHTML=FAQ.map((f,i)=>`<details${i===0?' open':''}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+/* rolagem: barra de progresso e linha do processo */
+const prog=document.getElementById('prog'),trk=document.getElementById('trk'),stEl=document.getElementById('steps'),steps=[...document.querySelectorAll('.step')];
+let tick=false;
+function onScroll(){
+  tick=false;
+  const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  prog.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+  const r=stEl.getBoundingClientRect(),vh=innerHeight;
+  const t=Math.min(1,Math.max(0,(vh*.75-r.top)/(r.height*.9)));
+  trk.style.width=t*100+'%';
+  steps.forEach((s,i)=>s.classList.toggle('on',t>=i/(steps.length-1)-.001&&t>0));
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);
+
+render();onScroll();
+}
+</script>
+
+</body>
+</html>
