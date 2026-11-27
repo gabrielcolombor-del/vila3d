@@ -26,6 +26,7 @@ html{-webkit-text-size-adjust:100%}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--g);z-index:60}
@@ -110,6 +111,22 @@ p{margin:0}
 .stage svg.key{width:84%;height:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform:rotateX(14deg) rotateY(-16deg)}
 .stage:hover svg.key{transform:rotateX(0) rotateY(0)}
 .stage .spec{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:14px 20px;border-top:1px solid #2c3035;color:#9aa3ab}
+.gwrap{position:sticky;top:90px}
+.gspec{margin-top:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--mute)}
+.fl .drop{position:relative;display:grid;margin:0;font-weight:400;gap:2px;border:2px dashed var(--line);border-radius:12px;padding:16px;background:var(--bg);cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--or)}
+.drop.has{border-style:solid;border-color:var(--or)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.drop b{font:600 15px Sora,sans-serif}
+.drop span{font-size:14px;color:var(--mute);font-weight:400}
+.linkb{margin-top:6px;background:none;border:0;padding:6px 0;color:var(--ord);font:600 14px Inter,sans-serif;cursor:pointer;text-decoration:underline}
+.fl .chk{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:15px;font-weight:400}
+.chk input{width:20px;height:20px;accent-color:var(--or)}
+.layers{display:grid;gap:10px}
+.lrow{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:10px}
+.lrow span{font-size:14px;color:var(--mute)}
+.lrow .sw{gap:6px}
+.lrow .sw button{width:32px;height:32px;border-width:2px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.5vw,28px);display:grid;gap:22px}
 .fl label,.fl .lb{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
 input[type=text]{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -121,6 +138,7 @@ input[type=text]{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-
 .sw button{width:44px;height:44px;border-radius:50%;border:3px solid var(--panel);box-shadow:0 0 0 1px var(--line);cursor:pointer}
 .sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
 .qty{display:flex;justify-content:space-between;align-items:baseline}
+.qty output.small{font:600 14px Inter,sans-serif;color:var(--mute)}
 .qty output{font:800 26px Sora,sans-serif;white-space:nowrap}
 input[type=range]{width:100%;appearance:none;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--or) var(--p,20%),var(--line) var(--p,20%));margin:14px 0 4px}
 input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:var(--bg);border:3px solid var(--or);cursor:pointer}
@@ -193,8 +211,8 @@ details p{padding:0 0 20px;color:var(--mute);max-width:62ch}
 footer{background:var(--g);color:#9aa3ab;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
 footer .band{padding-block:28px}
-@media(max-width:960px){.v3{grid-template-columns:minmax(0,1fr)}.links{display:none}.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "s" "f";row-gap:28px}.hero .facts{margin-top:0}.cfg,.cfg,.cmp,.faq,.final .wrap{grid-template-columns:minmax(0,1fr)}.who{grid-template-columns:repeat(2,minmax(0,1fr))}.prods{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{position:relative;top:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.track{display:none}}
-@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}.prods,.steps{grid-template-columns:minmax(0,1fr)}.facts b{font-size:18px}table{font-size:13px}th,td{padding:10px 6px}.nav .btn{padding:0 12px;font-size:13px}.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:960px){.v3{grid-template-columns:minmax(0,1fr)}.gwrap{position:relative;top:0}.links{display:none}.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "s" "f";row-gap:28px}.hero .facts{margin-top:0}.cfg,.cfg,.cmp,.faq,.final .wrap{grid-template-columns:minmax(0,1fr)}.who{grid-template-columns:repeat(2,minmax(0,1fr))}.prods{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{position:relative;top:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.track{display:none}}
+@media(max-width:600px){.lrow{grid-template-columns:minmax(0,1fr);gap:4px}.lrow .sw{gap:4px}.lrow .sw button{width:28px;height:28px}.flow{grid-template-columns:minmax(0,1fr)}.prods,.steps{grid-template-columns:minmax(0,1fr)}.facts b{font-size:18px}table{font-size:13px}th,td{padding:10px 6px}.nav .btn{padding:0 12px;font-size:13px}.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.cover{transform:scaleY(0)}.zax{transform:translateY(-34px)}html{scroll-behavior:auto}}
 </style>
 
@@ -269,23 +287,41 @@ footer .band{padding-block:28px}
 
 <section class="band" id="monte">
   <div class="wrap">
-    <h2>Monte seu chaveiro e veja como fica</h2>
-    <p class="sub">Brinque com formato, cor e quantidade para ter uma ideia. O chaveiro de verdade a gente desenha junto com você.</p>
+    <h2>Envie seu logo e veja o chaveiro em 3D</h2>
+    <p class="sub">O site recorta o seu logo e monta um chaveiro de até quatro cores, do mesmo jeito que fizemos o da Dri-Car. É uma prévia: o modelo final a gente ajusta junto com você.</p>
     <ol class="flow">
-      <li><b>Você manda o logo</b><span>PNG, PDF ou vetor, do jeito que tiver.</span></li>
+      <li><b>Você manda o logo</b><span>PNG, JPG ou SVG, do jeito que tiver.</span></li>
       <li><b>Discutimos referências</b><span>Formato, cores e acabamento, olhando exemplos juntos.</span></li>
       <li><b>A gente modela o seu chaveiro</b><span>Modelagem 3D sem custo adicional, aprovada antes de produzir.</span></li>
     </ol>
     <div class="cfg">
-      <div class="stage">
-        <div class="view" id="view"></div>
-        <div class="spec mono" id="spec"></div>
+      <div class="gwrap">
+        <div class="v3stage" id="gstage">
+          <canvas id="gc" aria-label="Prévia 3D do chaveiro gerado. Arraste para girar."></canvas>
+          <div class="v3msg" id="gmsg">Preparando a prévia 3D…</div>
+          <div class="v3hint">Arraste para girar</div>
+        </div>
+        <div class="gspec mono" id="spec"></div>
       </div>
       <form class="panel" id="form" autocomplete="off">
-        <div class="fl"><label for="nome">Nome ou marca da empresa</label><input type="text" id="nome" maxlength="18" value="MARÉS"></div>
+        <div class="fl">
+          <span class="lb">Seu logo</span>
+          <label class="drop" id="drop" for="logo">
+            <input type="file" id="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+            <b id="dropT">Escolher arquivo do logo</b>
+            <span id="dropS">PNG, JPG ou SVG. Fundo transparente funciona melhor.</span>
+          </label>
+          <button type="button" class="linkb" id="logoX" hidden>Remover logo e usar o nome</button>
+        </div>
+        <div class="fl" id="nomeBox"><label for="nome">Sem logo agora? Digite o nome</label><input type="text" id="nome" maxlength="18" value="MARÉS"></div>
+        <div class="fl" id="cutBox" hidden>
+          <div class="qty"><label for="th" style="margin:0">Recorte do logo</label><output id="thOut" class="small">média</output></div>
+          <input type="range" id="th" min="10" max="90" step="1" value="40">
+          <label class="chk"><input type="checkbox" id="inv"> Inverter (logo claro em fundo escuro)</label>
+          <label class="chk" id="twoBox" hidden><input type="checkbox" id="two"> Separar a 2ª cor do logo (4 cores no total)</label>
+        </div>
         <div class="fl"><span class="lb" id="lbF">Formato</span><div class="seg" id="fmt" role="group" aria-labelledby="lbF"></div></div>
-        <div class="fl"><span class="lb" id="lbC">Cor do filamento: <span id="corNome"></span></span><div class="sw" id="cor" role="group" aria-labelledby="lbC"></div></div>
-        <div class="fl"><span class="lb" id="lbA">Acabamento do logo</span><div class="seg" id="acb" role="group" aria-labelledby="lbA"></div></div>
+        <div class="fl"><span class="lb">Cores (até 4)</span><div class="layers" id="cores"></div></div>
         <div class="fl">
           <div class="qty"><label for="qtd" style="margin:0">Quantidade</label><output id="qtdOut" for="qtd"></output></div>
           <input type="range" id="qtd" min="0" max="7" step="1" value="2" aria-describedby="qtdOut">
@@ -366,7 +402,11 @@ const COR=[['Laranja PLA','#ff7a1a','#16181b'],['Grafite','#2b2f34','#ff7a1a'],[
 const FMT=[['ret','Retângulo'],['pill','Cápsula'],['tag','Etiqueta']];
 const ACB=[['rel','Em relevo'],['vaz','Vazado']];
 const QT=[50,100,200,300,500,1000,1500,2000];
-const S={nome:'MARÉS',fmt:'ret',cor:0,acb:'rel',q:2};
+const S={nome:'MARÉS',fmt:'ret',cor:0,acb:'rel',q:2,src:'text',forma:'contorno',c:[0,3,0,2],th:40,inv:false,two:false,hasTwo:false,logoName:'',img:null};
+const FIL=[['Preto','#141414'],['Grafite','#3a3f45'],['Branco','#f2f2f2'],['Laranja','#ff7a1a'],['Azul marinho','#0b1e5b'],['Azul','#1f6fb2'],['Verde','#2f9e6b'],['Amarelo','#ffd23f'],['Vermelho','#d62828']];
+const CAM=['Base','Preenchimento','Logo','2ª cor do logo'];
+const FORMA=[['contorno','Segue o contorno'],['placa','Placa arredondada']];
+window.VS=S;window.VFIL=FIL;
 
 function shape(f,x,y,w,h){
   if(f==='pill')return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}"/>`;
@@ -405,31 +445,51 @@ function hero(){
 }
 
 /* configurador */
-const view=document.getElementById('view');
 function render(){
-  view.innerHTML=`<svg class="key" viewBox="0 0 440 220" role="img" aria-label="Prévia do chaveiro">${keyArt('k',90,40,320,150,S)}</svg>`;
-  const q=QT[S.q];
-  document.getElementById('spec').innerHTML=`<span>${S.fmt==='pill'?'64 × 26':S.fmt==='tag'?'62 × 30':'60 × 28'} mm · PLA · ${S.acb==='rel'?'relevo 1 mm':'logo vazado'}</span><span>${q.toLocaleString('pt-BR')} un</span>`;
+  const q=QT[S.q],gi=window.VGI;
+  document.getElementById('spec').innerHTML=`<span>${gi?gi.w+' × '+gi.h+' × 5 mm':'—'} · PLA · ${S.two?4:3} cores</span><span>${q.toLocaleString('pt-BR')} un</span>`;
   document.getElementById('qtdOut').textContent=q.toLocaleString('pt-BR')+' un';
-  document.getElementById('corNome').textContent=COR[S.cor][0];
   const dias=q<=100?5:q<=300?7:q<=500?10:q<=1000?15:20;
   document.getElementById('prazo').textContent=dias+' dias úteis';
   const r=document.getElementById('qtd');r.style.setProperty('--p',(S.q/7*100)+'%');
-  const msg=`Olá! Quero orçamento de chaveiro personalizado.\nEmpresa: ${S.nome||'-'}\nFormato: ${FMT.find(f=>f[0]===S.fmt)[1]}\nCor: ${COR[S.cor][0]}\nAcabamento: ${ACB.find(a=>a[0]===S.acb)[1]}\nQuantidade: ${q} un\nVou enviar o logo em seguida para conversarmos sobre referências.`;
+  const nC=S.two?4:3;const cores=S.c.slice(0,nC).map((c,i)=>CAM[i]+' '+FIL[c][0].toLowerCase()).join(', ');
+  const msg=`Olá! Gerei uma prévia de chaveiro no site da Vila3D e quero um orçamento.\n${S.src==='logo'?'Logo: '+S.logoName+' (vou enviar o arquivo aqui)':'Nome: '+(S.nome||'-')}\nFormato: ${FORMA.find(f=>f[0]===S.forma)[1]}\nCores: ${cores}\nQuantidade: ${q} un\nPodemos conversar sobre referências?`;
   document.getElementById('wa').href='https://wa.me/5527999990000?text='+encodeURIComponent(msg);
-  document.querySelectorAll('#fmt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.fmt));
-  document.querySelectorAll('#acb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.acb));
-  document.querySelectorAll('#cor button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.cor));
+  document.querySelectorAll('#fmt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.forma));
+  document.querySelectorAll('#cores .sw').forEach((g,i)=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.c[i])));
+  document.querySelectorAll('#cores .lrow').forEach((r,i)=>{if(i===3)r.hidden=!S.two;});
+  document.getElementById('twoBox').hidden=!(S.src==='logo'&&S.hasTwo);
+  document.getElementById('two').checked=S.two;
+  document.getElementById('cutBox').hidden=S.src!=='logo';
+  document.getElementById('logoX').hidden=S.src!=='logo';
+  document.getElementById('thOut').textContent=S.th<30?'suave':S.th<60?'média':'forte';
   hero();
 }
-document.getElementById('fmt').innerHTML=FMT.map(f=>`<button type="button" data-v="${f[0]}">${f[1]}</button>`).join('');
-document.getElementById('acb').innerHTML=ACB.map(f=>`<button type="button" data-v="${f[0]}">${f[1]}</button>`).join('');
-document.getElementById('cor').innerHTML=COR.map((c,i)=>`<button type="button" data-v="${i}" style="background:${c[1]}" aria-label="${c[0]}" title="${c[0]}"></button>`).join('');
-document.getElementById('fmt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.fmt=b.dataset.v;render()}});
-document.getElementById('acb').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.acb=b.dataset.v;render()}});
-document.getElementById('cor').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.cor=+b.dataset.v;render()}});
-document.getElementById('nome').addEventListener('input',e=>{S.nome=e.target.value;render()});
+window.VRENDER=render;
+const regen=()=>{render();window.VGEN&&window.VGEN();};
+document.getElementById('fmt').innerHTML=FORMA.map(f=>`<button type="button" data-v="${f[0]}">${f[1]}</button>`).join('');
+document.getElementById('cores').innerHTML=CAM.map((n,i)=>`<div class="lrow"><span>${n}</span><div class="sw" data-l="${i}" role="group" aria-label="Cor da camada ${n}">${FIL.map((c,k)=>`<button type="button" data-v="${k}" style="background:${c[1]}" aria-label="${n}: ${c[0]}" title="${c[0]}"></button>`).join('')}</div></div>`).join('');
+document.getElementById('fmt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.forma=b.dataset.v;regen()}});
+document.getElementById('cores').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.c[+b.parentNode.dataset.l]=+b.dataset.v;render();window.VCOL&&window.VCOL()}});
+let tmr;document.getElementById('nome').addEventListener('input',e=>{S.nome=e.target.value;clearTimeout(tmr);tmr=setTimeout(regen,180);render()});
+document.getElementById('th').addEventListener('input',e=>{S.th=+e.target.value;clearTimeout(tmr);tmr=setTimeout(regen,120);render()});
+document.getElementById('inv').addEventListener('change',e=>{S.inv=e.target.checked;regen()});
+document.getElementById('two').addEventListener('change',e=>{S.two=e.target.checked;regen()});
 document.getElementById('qtd').addEventListener('input',e=>{S.q=+e.target.value;render()});
+const drop=document.getElementById('drop'),fin=document.getElementById('logo');
+function useFile(f){
+  if(!f)return;
+  if(!/^image\/(png|jpeg|webp|svg\+xml)$/.test(f.type)){document.getElementById('dropS').textContent='Esse formato não dá para ler aqui. Use PNG, JPG ou SVG.';return;}
+  const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{S.img=im;S.src='logo';S.two=true;S.autoCol=true;S.logoName=f.name;drop.classList.add('has');document.getElementById('dropT').textContent=f.name;document.getElementById('dropS').textContent='Toque para trocar o arquivo.';regen();};
+  im.onerror=()=>{document.getElementById('dropS').textContent='Não conseguimos abrir esse arquivo. Tente outro.';};
+  im.src=url;
+}
+fin.addEventListener('change',()=>useFile(fin.files[0]));
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>useFile(e.dataTransfer.files[0]));
+document.getElementById('logoX').addEventListener('click',()=>{S.src='text';S.two=false;S.hasTwo=false;S.img=null;fin.value='';drop.classList.remove('has');document.getElementById('dropT').textContent='Escolher arquivo do logo';document.getElementById('dropS').textContent='PNG, JPG ou SVG. Fundo transparente funciona melhor.';regen();});
 document.getElementById('form').addEventListener('submit',e=>e.preventDefault());
 
 /* faixa */
@@ -543,6 +603,129 @@ async function boot(){
     ctl.update();renderer.render(scene,cam);})();
 }
 </script>
+<script type="module">
+const S=window.VS,FIL=window.VFIL;
+const stage=document.getElementById('gstage'),cv=document.getElementById('gc'),gmsg=document.getElementById('gmsg');
+const CELL=0.25,BOXW=256,BOXH=104,RF=7,RB=7,R=22,RH=10,PAD=RF+RB+4,LM=PAD+2*R+8;
+const GW=BOXW+LM+PAD,GH=BOXH+2*PAD,N=GW*GH;
+const Z=[[0,2.4],[2.4,3.8],[3.8,5],[3.8,5]];
+function srcCanvas(){
+  if(S.src==='logo'&&S.img){const im=S.img;let w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;if(!w||!h){w=800;h=400;}
+    const k=Math.min(1,1600/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c;}
+  const t=(S.nome||'').trim()||'SUA MARCA',c=document.createElement('canvas'),x=c.getContext('2d'),f='800 200px Sora, sans-serif';
+  x.font=f;c.width=Math.ceil(x.measureText(t).width)+40;c.height=250;x.font=f;x.textBaseline='middle';x.fillStyle='#000';x.fillText(t,20,130);return c;
+}
+function dist(m){const D=new Float32Array(N),I=1e9;for(let i=0;i<N;i++)D[i]=m[i]?0:I;const r2=1.4142;
+  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const i=y*GW+x;let v=D[i];if(!v)continue;
+    if(x>0)v=Math.min(v,D[i-1]+1);if(y>0){v=Math.min(v,D[i-GW]+1);if(x>0)v=Math.min(v,D[i-GW-1]+r2);if(x<GW-1)v=Math.min(v,D[i-GW+1]+r2);}D[i]=v;}
+  for(let y=GH-1;y>=0;y--)for(let x=GW-1;x>=0;x--){const i=y*GW+x;let v=D[i];if(!v)continue;
+    if(x<GW-1)v=Math.min(v,D[i+1]+1);if(y<GH-1){v=Math.min(v,D[i+GW]+1);if(x<GW-1)v=Math.min(v,D[i+GW+1]+r2);if(x>0)v=Math.min(v,D[i+GW-1]+r2);}D[i]=v;}
+  return D;}
+function fillHoles(m){const seen=new Uint8Array(N),st=[];
+  const push=i=>{if(!m[i]&&!seen[i]){seen[i]=1;st.push(i);}};
+  for(let x=0;x<GW;x++){push(x);push((GH-1)*GW+x);}for(let y=0;y<GH;y++){push(y*GW);push(y*GW+GW-1);}
+  while(st.length){const i=st.pop(),x=i%GW,y=i/GW|0;if(x>0)push(i-1);if(x<GW-1)push(i+1);if(y>0)push(i-GW);if(y<GH-1)push(i+GW);}
+  for(let i=0;i<N;i++)if(!m[i]&&!seen[i])m[i]=1;return m;}
+function bbox(m){let a=GW,b=-1,c=GH,d=-1;for(let i=0;i<N;i++)if(m[i]){const x=i%GW,y=i/GW|0;if(x<a)a=x;if(x>b)b=x;if(y<c)c=y;if(y>d)d=y;}return b<0?null:[a,b,c,d];}
+function rrect(m,x0,x1,y0,y1,r){for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const dx=Math.max(x0+r-x,0,x-(x1-r)),dy=Math.max(y0+r-y,0,y-(y1-r));if(x>=x0&&x<=x1&&y>=y0&&y<=y1&&dx*dx+dy*dy<=r*r)m[y*GW+x]=1;}}
+function build(){
+  const sc=srcCanvas(),W0=sc.width,H0=sc.height,sd=sc.getContext('2d').getImageData(0,0,W0,H0).data;
+  let br=0,bgc=0,bb=0,ba=0,n=0;const sp=(x,y)=>{const i=(y*W0+x)*4;br+=sd[i];bgc+=sd[i+1];bb+=sd[i+2];ba+=sd[i+3];n++;};
+  const stx=Math.max(1,W0/60|0),sty=Math.max(1,H0/30|0);for(let x=0;x<W0;x+=stx){sp(x,0);sp(x,H0-1);}for(let y=0;y<H0;y+=sty){sp(0,y);sp(W0-1,y);}
+  br/=n;bgc/=n;bb/=n;ba/=n;const transp=ba<60,isText=S.src!=='logo';
+  const k=Math.min(BOXW/W0,BOXH/H0),dw=W0*k,dh=H0*k,ox=LM+(BOXW-dw)/2,oy=PAD+(BOXH-dh)/2;
+  const g=document.createElement('canvas');g.width=GW;g.height=GH;const gx=g.getContext('2d');gx.imageSmoothingQuality='high';gx.drawImage(sc,ox,oy,dw,dh);
+  const d=gx.getImageData(0,0,GW,GH).data,ink=new Uint8Array(N);
+  const cth=(S.th/100)*230,ath=10+(S.th/100)*220;
+  for(let i=0;i<N;i++){const a=d[i*4+3];let v;
+    if(isText)v=a>110;else if(transp)v=a>ath;
+    else if(a<110)v=false;else{const r=d[i*4]-br,gg=d[i*4+1]-bgc,b=d[i*4+2]-bb;v=Math.sqrt(r*r+gg*gg+b*b)>cth;}
+    if(S.inv&&!isText){const x=i%GW,y=i/GW|0;v=x>=ox&&x<ox+dw&&y>=oy&&y<oy+dh&&a>110&&!v;}
+    ink[i]=v?1:0;}
+  const ib=bbox(ink);if(!ib)return null;
+  /* duas cores do logo: k-means simples nos pixels do desenho */
+  let ink2=null;S.hasTwo=false;
+  if(!isText){const idx=[];for(let i=0;i<N;i++)if(ink[i])idx.push(i);
+    const col=i=>[d[i*4],d[i*4+1],d[i*4+2]];let c1=col(idx[0]),c2=c1,best=-1;
+    for(let t=0;t<idx.length;t+=Math.max(1,idx.length/400|0)){const c=col(idx[t]),dd=(c[0]-c1[0])**2+(c[1]-c1[1])**2+(c[2]-c1[2])**2;if(dd>best){best=dd;c2=c;}}
+    let lab=new Uint8Array(idx.length);
+    for(let it=0;it<6;it++){const s1=[0,0,0,0],s2=[0,0,0,0];
+      idx.forEach((p,t)=>{const c=col(p),d1=(c[0]-c1[0])**2+(c[1]-c1[1])**2+(c[2]-c1[2])**2,d2=(c[0]-c2[0])**2+(c[1]-c2[1])**2+(c[2]-c2[2])**2,s=d2<d1?s2:s1;lab[t]=d2<d1?1:0;s[0]+=c[0];s[1]+=c[1];s[2]+=c[2];s[3]++;});
+      if(s1[3])c1=[s1[0]/s1[3],s1[1]/s1[3],s1[2]/s1[3]];if(s2[3])c2=[s2[0]/s2[3],s2[1]/s2[3],s2[2]/s2[3]];}
+    const n2=lab.reduce((a,b)=>a+b,0),n1=idx.length-n2,sep=Math.sqrt((c1[0]-c2[0])**2+(c1[1]-c2[1])**2+(c1[2]-c2[2])**2);
+    const near=c=>{let bi=0,bd=1e9;FIL.forEach((f,k)=>{const h=f[1],r=parseInt(h.slice(1,3),16),g2=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16),dd=(r-c[0])**2+(g2-c[1])**2+(b-c[2])**2;if(dd<bd){bd=dd;bi=k;}});return bi;};
+    const two0=sep>70&&Math.min(n1,n2)>idx.length*.03,maj=n2>n1?c2:c1,mnr=n2>n1?c1:c2;
+    if(S.autoCol){S.autoCol=false;S.c[2]=near(maj);if(two0)S.c[3]=near(mnr);
+      const used=two0?[S.c[2],S.c[3]]:[S.c[2]];if(used.includes(S.c[1]))S.c[1]=[3,2,0,1].find(k=>!used.includes(k));
+      if(S.c[0]===S.c[1])S.c[0]=S.c[1]===0?1:0;}
+    if(two0){S.hasTwo=true;
+      if(S.two){const minor=n2<n1?1:0;ink2=new Uint8Array(N);idx.forEach((p,t)=>{if(lab[t]===minor){ink2[p]=1;ink[p]=0;}});}}
+  }
+  if(!S.hasTwo)S.two=false;
+  const all=new Uint8Array(N);for(let i=0;i<N;i++)all[i]=ink[i]||(ink2&&ink2[i])?1:0;
+  let fill=new Uint8Array(N),base=new Uint8Array(N);
+  if(S.forma==='placa'){rrect(fill,ib[0]-RF,ib[1]+RF,ib[2]-RF,ib[3]+RF,RF*2);rrect(base,ib[0]-RF-RB,ib[1]+RF+RB,ib[2]-RF-RB,ib[3]+RF+RB,RF*2+RB);}
+  else{const D=dist(all);for(let i=0;i<N;i++){fill[i]=D[i]<=RF?1:0;base[i]=D[i]<=RF+RB?1:0;}fillHoles(fill);fillHoles(base);}
+  /* argola à esquerda */
+  const bb2=bbox(base),cy=Math.round((bb2[2]+bb2[3])/2);let lx=bb2[0];
+  for(let x=0;x<GW;x++)if(base[cy*GW+x]){lx=x;break;}
+  const cx=lx-R*.45,hx=cx-R*.1;
+  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const i=y*GW+x,dx=x-cx,dy=y-cy;
+    if(dx*dx+dy*dy<=R*R||(x>=cx&&x<=lx+R&&Math.abs(dy)<=R*.72))base[i]=1;
+    const hx2=x-hx;if(hx2*hx2+dy*dy<=RH*RH){base[i]=0;fill[i]=0;ink[i]=0;if(ink2)ink2[i]=0;}}
+  const fb=bbox(base);
+  return {L:[base,fill,ink,ink2],w:Math.round((fb[1]-fb[0]+1)*CELL),h:Math.round((fb[3]-fb[2]+1)*CELL),cx:((fb[0]+fb[1]+1)/2-GW/2)*CELL,cy:-((fb[2]+fb[3]+1)/2-GH/2)*CELL};
+}
+function geo(m,z0,z1){
+  const P=[],s=CELL,X=i=>(i-GW/2)*s,Y=j=>-(j-GH/2)*s,q=(a,b,c,d)=>{P.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2],a[0],a[1],a[2],c[0],c[1],c[2],d[0],d[1],d[2]);};
+  const at=(i,j)=>i>=0&&i<GW&&j>=0&&j<GH&&m[j*GW+i];
+  for(let j=0;j<GH;j++){let i=0;while(i<GW){if(!m[j*GW+i]){i++;continue;}let k=i;while(k<GW&&m[j*GW+k])k++;
+    const xa=X(i),xb=X(k),yt=Y(j),yb=Y(j+1);q([xa,yb,z1],[xb,yb,z1],[xb,yt,z1],[xa,yt,z1]);q([xa,yb,z0],[xa,yt,z0],[xb,yt,z0],[xb,yb,z0]);i=k;}}
+  for(let j=0;j<=GH;j++){const y=Y(j);let i=0;while(i<GW){const t=at(i,j)&&!at(i,j-1)?1:at(i,j-1)&&!at(i,j)?2:0;if(!t){i++;continue;}let k=i;
+      while(k<GW&&(at(k,j)&&!at(k,j-1)?1:at(k,j-1)&&!at(k,j)?2:0)===t)k++;const xa=X(i),xb=X(k);
+      if(t===1)q([xb,y,z0],[xa,y,z0],[xa,y,z1],[xb,y,z1]);else q([xa,y,z0],[xb,y,z0],[xb,y,z1],[xa,y,z1]);i=k;}}
+  for(let i=0;i<=GW;i++){const x=X(i);let j=0;while(j<GH){const t=at(i-1,j)&&!at(i,j)?1:at(i,j)&&!at(i-1,j)?2:0;if(!t){j++;continue;}let k=j;
+      while(k<GH&&(at(i-1,k)&&!at(i,k)?1:at(i,k)&&!at(i-1,k)?2:0)===t)k++;const yt=Y(j),yb=Y(k);
+      if(t===1)q([x,yb,z0],[x,yt,z0],[x,yt,z1],[x,yb,z1]);else q([x,yt,z0],[x,yb,z0],[x,yb,z1],[x,yt,z1]);j=k;}}
+  return new Float32Array(P);
+}
+let started=false;
+new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!started){started=true;boot().catch(e=>{console.error(e);gmsg.hidden=false;gmsg.textContent='Não foi possível abrir a prévia 3D neste navegador.';});}},{rootMargin:'400px'}).observe(stage);
+async function boot(){
+  const THREE=await import('three');const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
+  try{await document.fonts.load('800 200px Sora');}catch(e){}
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,1,3000);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x9aa3ab,1.6));
+  const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(60,120,160);scene.add(key);
+  const rim=new THREE.DirectionalLight(0xffe2cc,1);rim.position.set(-90,40,-70);scene.add(rim);
+  const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.enablePan=false;ctl.autoRotate=!matchMedia('(prefers-reduced-motion: reduce)').matches;ctl.autoRotateSpeed=1.2;
+  ctl.addEventListener('start',()=>{ctl.autoRotate=false;});
+  const grp=new THREE.Group();grp.rotation.x=-0.5;scene.add(grp);
+  const mats=[0,1,2,3].map(()=>new THREE.MeshStandardMaterial({roughness:.55,metalness:0}));
+  const meshes=mats.map(m=>{const me=new THREE.Mesh(new THREE.BufferGeometry(),m);grp.add(me);return me;});
+  const setCol=()=>mats.forEach((m,i)=>m.color.set(FIL[S.c[i]][1]));
+  let fitted=false;
+  function gen(){
+    const r=build();
+    if(!r){meshes.forEach(m=>m.visible=false);gmsg.hidden=false;gmsg.textContent=S.src==='logo'?'Não achamos o desenho do logo. Mexa no recorte ou marque Inverter.':'Digite um nome para gerar o chaveiro.';window.VGI=null;window.VRENDER();return;}
+    gmsg.hidden=true;
+    r.L.forEach((m,i)=>{const me=meshes[i];me.geometry.dispose();
+      if(!m){me.visible=false;me.geometry=new THREE.BufferGeometry();return;}
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(geo(m,Z[i][0],Z[i][1]),3));g.computeVertexNormals();
+      g.translate(-r.cx,-r.cy,-2.5);me.geometry=g;me.visible=true;});
+    setCol();window.VGI={w:r.w,h:r.h};window.VRENDER();
+    if(!fitted){const dmax=Math.max(r.w,r.h*1.6);cam.position.set(0,0,dmax/(2*Math.tan(THREE.MathUtils.degToRad(15)))*.9);ctl.target.set(0,0,0);ctl.minDistance=cam.position.z*.45;ctl.maxDistance=cam.position.z*2.2;ctl.update();fitted=true;}
+  }
+  window.VGEN=gen;window.VCOL=setCol;
+  const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
+  new ResizeObserver(size).observe(stage);size();gen();
+  let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting;}).observe(stage);
+  (function loop(){requestAnimationFrame(loop);if(!vis)return;ctl.update();renderer.render(scene,cam);})();
+}
+</script>
+
 
 </body>
 </html>
