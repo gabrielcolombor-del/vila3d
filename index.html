@@ -517,7 +517,7 @@ async function boot(){
   const rim=new THREE.DirectionalLight(0xffe2cc,1.1);rim.position.set(-90,40,-70);scene.add(rim);
   const ctl=new OrbitControls(cam,cv);
   ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=60;ctl.maxDistance=260;ctl.autoRotate=true;ctl.autoRotateSpeed=1.6;
-  const gltf=await new GLTFLoader().loadAsync('modelos/chaveiro-dricar.glb');
+  const ld=new GLTFLoader();const gltf=await ld.loadAsync('modelos/chaveiro-dricar.glb').catch(()=>ld.loadAsync('modelos/chaveiro-dricar.json'));
   const root=gltf.scene;const meshes=[];
   root.traverse(o=>{if(o.isMesh){
     const g=o.geometry.toNonIndexed();g.computeVertexNormals();o.geometry=g;
