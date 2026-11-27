@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vila3D · Brindes corporativos impressos em 3D em Vila Velha</title>
-<meta name="description" content="Chaveiros, kits e peças com a marca da sua empresa, impressos em 3D em Vila Velha (ES). Sem molde, com amostra física antes do lote. Do logo ao lote.">
+<meta name="description" content="Chaveiros, displays e peças com a marca da sua empresa, impressos em 3D em Vila Velha (ES). Sem molde, com amostra física antes do lote. Do logo ao lote.">
 <meta name="theme-color" content="#16181b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vila3D · Brindes corporativos impressos em 3D">
-<meta property="og:description" content="Chaveiros, kits e peças com a marca da sua empresa. Amostra física antes do lote. Vila Velha, ES.">
+<meta property="og:description" content="Chaveiros e peças com a marca da sua empresa. Modelagem sem custo e amostra física antes do lote. Vila Velha, ES.">
 <meta property="og:locale" content="pt_BR">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20104%20112%22%3E%3Crect%20x%3D%22-4%22%20y%3D%22-0%22%20width%3D%22112%22%20height%3D%22112%22%20rx%3D%2222%22%20fill%3D%22%2316181b%22/%3E%3Cpath%20d%3D%22M5%20104%20H32.5%20L39.5%2041%20H35%20V35%20H41%20V22%20L50%2012.5%20L59%2022%20V35%20H65%20V41%20H60.5%20L67.5%20104%22%20fill%3D%22none%22%20stroke%3D%22%23f2f3f4%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M67.5%20104%20H86%22%20stroke%3D%22%23ff7a1a%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2228%22%20r%3D%225%22%20fill%3D%22%23ff7a1a%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20104%20112%22%3E%3Crect%20x%3D%22-4%22%20y%3D%220%22%20width%3D%22112%22%20height%3D%22112%22%20rx%3D%2222%22%20fill%3D%22%2316181b%22/%3E%3Cpath%20d%3D%22M5%20104%20H32.5%20L39.5%2041%20H35%20V35%20H41%20V22%20L50%2012.5%20L59%2022%20V35%20H65%20V41%20H60.5%20L67.5%20104%22%20fill%3D%22none%22%20stroke%3D%22%23f2f3f4%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M67.5%20104%20H86%22%20stroke%3D%22%23ff7a1a%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2228%22%20r%3D%225%22%20fill%3D%22%23ff7a1a%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 html{-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
 /* VOICE work: site de vendas B2B, parceiro de produção, direto
    IDEA a mesa da oficina: o bico imprime a marca do cliente camada por camada, e o visitante monta o próprio chaveiro
    PICTURE topo grafite com a impressora construindo um chaveiro com o nome digitado; configurador ao vivo mais abaixo
@@ -93,7 +94,7 @@ p{margin:0}
 .who svg{width:36px;height:36px;margin-bottom:14px}
 /* products */
 .alt{background:var(--al)}
-.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-6px);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
 .card .art{background:var(--panel);aspect-ratio:16/10;position:relative;overflow:hidden}
@@ -130,6 +131,28 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .est span{font-size:14px;color:var(--mute)}
 .panel .btn{justify-content:center}
 .note{font-size:13px;color:var(--mute)}
+.flow{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:f}
+.flow li{counter-increment:f;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.flow li::before{content:counter(f);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--or);color:var(--g);display:grid;place-items:center;font:800 16px Sora,sans-serif}
+.flow b{font:600 16px Sora,sans-serif}
+.flow span{color:var(--mute);font-size:15px}
+.flow li:last-child b::after{content:" grátis";font:700 12px Inter,sans-serif;color:var(--g);background:var(--or);border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:2px}
+.v3{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.v3stage{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#ffffff 0%,#e9ebed 55%,#d5d9dd 100%);border:1px solid var(--line)}
+.v3stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.v3stage canvas:active{cursor:grabbing}
+.v3msg[hidden]{display:none}
+.v3msg{position:absolute;inset:0;display:grid;place-items:center;color:#5a6168;font-size:15px;pointer-events:none}
+.v3hint{position:absolute;left:16px;bottom:14px;font-size:13px;color:#5a6168;background:rgba(255,255,255,.75);padding:5px 10px;border-radius:99px;pointer-events:none}
+.v3parts{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.v3parts button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.v3parts button i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(127,127,127,.5)}
+.v3parts button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.v3btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.v3b{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px Sora,sans-serif;cursor:pointer}
+.v3b:hover,.v3parts button:hover{border-color:var(--mute)}
+.v3b[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.v3spec{margin-top:20px;color:var(--ord)}
 /* process */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:44px;position:relative}
 .track{position:absolute;left:0;right:0;top:27px;height:4px;background:var(--line);border-radius:2px}
@@ -170,8 +193,8 @@ details p{padding:0 0 20px;color:var(--mute);max-width:62ch}
 footer{background:var(--g);color:#9aa3ab;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
 footer .band{padding-block:28px}
-@media(max-width:960px){.links{display:none}.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "s" "f";row-gap:28px}.hero .facts{margin-top:0}.cfg,.cfg,.cmp,.faq,.final .wrap{grid-template-columns:minmax(0,1fr)}.who{grid-template-columns:repeat(2,minmax(0,1fr))}.prods{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{position:relative;top:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.track{display:none}}
-@media(max-width:600px){.prods,.steps{grid-template-columns:minmax(0,1fr)}.facts b{font-size:18px}table{font-size:13px}th,td{padding:10px 6px}.nav .btn{padding:0 12px;font-size:13px}.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:960px){.v3{grid-template-columns:minmax(0,1fr)}.links{display:none}.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "s" "f";row-gap:28px}.hero .facts{margin-top:0}.cfg,.cfg,.cmp,.faq,.final .wrap{grid-template-columns:minmax(0,1fr)}.who{grid-template-columns:repeat(2,minmax(0,1fr))}.prods{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{position:relative;top:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.track{display:none}}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}.prods,.steps{grid-template-columns:minmax(0,1fr)}.facts b{font-size:18px}table{font-size:13px}th,td{padding:10px 6px}.nav .btn{padding:0 12px;font-size:13px}.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.cover{transform:scaleY(0)}.zax{transform:translateY(-34px)}html{scroll-behavior:auto}}
 </style>
 
@@ -190,7 +213,7 @@ footer .band{padding-block:28px}
   <div class="wrap">
     <div>
       <h1>Brindes com a marca da sua empresa, impressos em 3D</h1>
-      <p class="lead">Chaveiros, kits e peças sob medida para eventos, endomarketing e clientes. Você aprova uma amostra física antes de produzirmos o lote.</p>
+      <p class="lead">Chaveiros, displays e peças sob medida para eventos, endomarketing e clientes. Você aprova uma amostra física antes de produzirmos o lote.</p>
       <div class="cta">
         <a class="btn b-or" href="#monte">Monte seu chaveiro</a>
         <a class="btn b-ghost" href="#contato">Falar no WhatsApp</a>
@@ -223,10 +246,36 @@ footer .band{padding-block:28px}
   </div>
 </section>
 
+<section class="band" id="peca3d">
+  <div class="wrap v3">
+    <div class="v3stage" id="v3stage">
+      <canvas id="v3c" aria-label="Modelo 3D do chaveiro Dri-Car. Arraste para girar."></canvas>
+      <div class="v3msg" id="v3msg">Carregando o modelo 3D…</div>
+      <div class="v3hint">Arraste para girar · pince ou role para aproximar</div>
+    </div>
+    <div class="v3txt">
+      <h2>Gire uma peça que já saiu da nossa impressora</h2>
+      <p class="sub">Chaveiro feito para a Dri-Car, impresso em três cores de filamento. É o mesmo arquivo que vai para a impressora, sem retoque.</p>
+      <div class="v3parts" id="v3parts" role="group" aria-label="Destacar uma cor"></div>
+      <div class="v3btns">
+        <button type="button" class="v3b" id="v3exp" aria-pressed="false">Separar as camadas</button>
+        <button type="button" class="v3b" id="v3rot" aria-pressed="true">Girar sozinho</button>
+        <button type="button" class="v3b" id="v3reset">Voltar à vista inicial</button>
+      </div>
+      <p class="mono v3spec">78 × 32 × 5 mm · PLA · 3 cores · troca de filamento por camada</p>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="monte">
   <div class="wrap">
     <h2>Monte seu chaveiro e veja como fica</h2>
-    <p class="sub">Escolha formato, cor e quantidade. No fim, mandamos tudo pronto para o WhatsApp e você recebe o orçamento.</p>
+    <p class="sub">Brinque com formato, cor e quantidade para ter uma ideia. O chaveiro de verdade a gente desenha junto com você.</p>
+    <ol class="flow">
+      <li><b>Você manda o logo</b><span>PNG, PDF ou vetor, do jeito que tiver.</span></li>
+      <li><b>Discutimos referências</b><span>Formato, cores e acabamento, olhando exemplos juntos.</span></li>
+      <li><b>A gente modela o seu chaveiro</b><span>Modelagem 3D sem custo adicional, aprovada antes de produzir.</span></li>
+    </ol>
     <div class="cfg">
       <div class="stage">
         <div class="view" id="view"></div>
@@ -366,7 +415,7 @@ function render(){
   const dias=q<=100?5:q<=300?7:q<=500?10:q<=1000?15:20;
   document.getElementById('prazo').textContent=dias+' dias úteis';
   const r=document.getElementById('qtd');r.style.setProperty('--p',(S.q/7*100)+'%');
-  const msg=`Olá! Quero orçamento de chaveiro personalizado.\nEmpresa: ${S.nome||'-'}\nFormato: ${FMT.find(f=>f[0]===S.fmt)[1]}\nCor: ${COR[S.cor][0]}\nAcabamento: ${ACB.find(a=>a[0]===S.acb)[1]}\nQuantidade: ${q} un\nVou enviar o logo em seguida.`;
+  const msg=`Olá! Quero orçamento de chaveiro personalizado.\nEmpresa: ${S.nome||'-'}\nFormato: ${FMT.find(f=>f[0]===S.fmt)[1]}\nCor: ${COR[S.cor][0]}\nAcabamento: ${ACB.find(a=>a[0]===S.acb)[1]}\nQuantidade: ${q} un\nVou enviar o logo em seguida para conversarmos sobre referências.`;
   document.getElementById('wa').href='https://wa.me/5527999990000?text='+encodeURIComponent(msg);
   document.querySelectorAll('#fmt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.fmt));
   document.querySelectorAll('#acb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.acb));
@@ -384,13 +433,13 @@ document.getElementById('qtd').addEventListener('input',e=>{S.q=+e.target.value;
 document.getElementById('form').addEventListener('submit',e=>e.preventDefault());
 
 /* faixa */
-const MQ=['Chaveiros com logo','Kits de onboarding','Brindes de feira','Troféus de convenção','Displays de balcão','Peças para estande','Lembranças de evento','Miniaturas de produto'];
+const MQ=['Chaveiros com logo','Chaveiros em 3 cores','Brindes de feira','Brindes de fim de ano','Displays de balcão','Peças para estande','Lembranças de evento','Miniaturas de produto'];
 document.getElementById('mq1').innerHTML=document.getElementById('mq2').innerHTML=MQ.map(t=>`<span>${t}</span>`).join('');
 
 /* para quem */
 const ic=d=>`<svg viewBox="0 0 36 36" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${d}<circle cx="29" cy="7" r="3.5" fill="${O}" stroke="none"/></svg>`;
 const WHO=[
- [ic('<circle cx="14" cy="12" r="5"/><path d="M4 31c0-6 4.5-10 10-10s10 4 10 10"/>'),'RH e endomarketing','Kit de boas-vindas, datas comemorativas e reconhecimento de equipe.'],
+ [ic('<circle cx="14" cy="12" r="5"/><path d="M4 31c0-6 4.5-10 10-10s10 4 10 10"/>'),'RH e endomarketing','Chaveiros para boas-vindas, datas comemorativas e campanhas internas.'],
  [ic('<path d="M5 30V14l11-8 11 8v16"/><path d="M12 30v-9h8v9"/>'),'Marketing e eventos','Brinde de feira, convenção e lançamento, entregue antes do evento.'],
  [ic('<rect x="5" y="9" width="24" height="18" rx="3"/><path d="M5 15h24M11 9V6M23 9V6"/>'),'Agências','Produção terceirizada com sua arte e sem nossa marca no brinde.'],
  [ic('<path d="M6 12h22l-2 16H8z"/><path d="M12 12a5 5 0 0 1 10 0"/>'),'Comércio local','Chaveiros e displays para lojas, clínicas e restaurantes da região.']];
@@ -401,10 +450,6 @@ const bg='var(--panel)';
 const P=[
  ['Chaveiros com logo','O brinde que fica no bolso do cliente. Relevo, vazado ou duas cores.','a partir de 50 un',
   `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">${keyArt('p1',70,52,190,90,{nome:'NORTE',fmt:'ret',cor:0,acb:'rel'})}</svg>`],
- ['Kits de onboarding','Caixa com chaveiro, suporte de celular e cartão com o nome de cada pessoa.','a partir de 20 kits',
-  `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><ellipse cx="160" cy="172" rx="110" ry="9" fill="#000" opacity=".12"/><path d="M60 80 L160 56 L260 80 L160 104Z" fill="#2b2f34"/><path d="M60 80 L160 104 V170 L60 146Z" fill="${G}"/><path d="M260 80 L160 104 V170 L260 146Z" fill="#23272b"/><path d="M110 68 L210 92 V104 L110 80Z" fill="${O}"/><path d="M210 92 V158 L198 161 V95Z" fill="${O}"/><g transform="translate(78 108) skewY(14) scale(.3)">${mark('#f2f3f4',O).replace(/<\/?svg[^>]*>/g,'')}</g></svg>`],
- ['Troféus e prêmios','Reconhecimento de vendas, campeonatos internos e convenções.','peças únicas ou em série',
-  `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><ellipse cx="160" cy="180" rx="70" ry="7" fill="#000" opacity=".12"/><rect x="118" y="150" width="84" height="28" rx="4" fill="${G}"/><rect x="146" y="118" width="28" height="34" fill="#2b2f34"/><path d="M120 34 H200 V70 C200 98 182 118 160 118 C138 118 120 98 120 70Z" fill="${O}"/><path d="M200 46 H222 C222 76 210 86 198 88M120 46 H98 C98 76 110 86 122 88" fill="none" stroke="${O}" stroke-width="7"/><path d="M134 40 V70 C134 86 144 98 152 102" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/><text x="160" y="169" text-anchor="middle" font-family="Sora" font-weight="800" font-size="13" fill="#f2f3f4">TOP 2027</text></svg>`],
  ['Displays de balcão','Placa com QR code, Pix ou cardápio, com a cor e o logo da marca.','a partir de 10 un',
   `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><ellipse cx="160" cy="176" rx="90" ry="8" fill="#000" opacity=".12"/><path d="M96 168 L118 40 H202 L224 168Z" fill="${G}"/><rect x="128" y="58" width="64" height="64" rx="6" fill="#f2f3f4"/>${Array.from({length:36},(_,i)=>((i*7+3)%5<2)?`<rect x="${134+(i%6)*9}" y="${64+Math.floor(i/6)*9}" width="7" height="7" fill="${G}"/>`:'').join('')}<rect x="134" y="64" width="16" height="16" fill="none" stroke="${G}" stroke-width="4"/><rect x="170" y="64" width="16" height="16" fill="none" stroke="${G}" stroke-width="4"/><rect x="134" y="100" width="16" height="16" fill="none" stroke="${G}" stroke-width="4"/><rect x="128" y="134" width="64" height="12" rx="6" fill="${O}"/></svg>`],
  ['Peças para estande','Letreiros, logos em volume e suportes de produto para feiras.','sob medida',
@@ -427,7 +472,7 @@ const CMP=[['Exclusividade','Peça feita para sua marca','Modelo genérico com l
 document.getElementById('cmp').innerHTML=CMP.map(r=>`<tr><td>${r[0]}</td><td class="us">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
 
 /* dúvidas */
-const FAQ=[['Qual o pedido mínimo?','Para chaveiros, a partir de 50 unidades. Kits e peças maiores podem ter mínimo menor. Para protótipo ou peça única, fale com a gente.'],['Quanto tempo leva?','Depende da quantidade. Como referência, 300 chaveiros ficam prontos em cerca de 7 dias úteis depois que você aprova a amostra. Se o evento tem data, avise logo no primeiro contato.'],['Preciso ter o logo em vetor?','Ajuda, mas não é obrigatório. Se você tiver só um PNG, a gente redesenha para a impressão e manda para você aprovar.'],['Que materiais vocês usam?','Principalmente PLA, um plástico de origem vegetal, e PETG quando a peça precisa de mais resistência. Temos várias cores e combinamos duas cores na mesma peça.'],['Vocês entregam fora de Vila Velha?','Entregamos na Grande Vitória e enviamos por transportadora para o resto do Brasil.'],['A Vila3D aparece no brinde?','Só se você quiser. Para agências e revendas, o brinde sai apenas com a marca do cliente.']];
+const FAQ=[['Qual o pedido mínimo?','Para chaveiros, a partir de 50 unidades. Displays e peças maiores podem ter mínimo menor. Para protótipo ou peça única, fale com a gente.'],['Quanto tempo leva?','Depende da quantidade. Como referência, 300 chaveiros ficam prontos em cerca de 7 dias úteis depois que você aprova a amostra. Se o evento tem data, avise logo no primeiro contato.'],['Preciso ter o logo em vetor?','Ajuda, mas não é obrigatório. Se você tiver só um PNG, a gente redesenha para a impressão e manda para você aprovar.'],['Que materiais vocês usam?','Principalmente PLA, um plástico de origem vegetal, e PETG quando a peça precisa de mais resistência. Temos várias cores e combinamos duas cores na mesma peça.'],['Vocês entregam fora de Vila Velha?','Entregamos na Grande Vitória e enviamos por transportadora para o resto do Brasil.'],['A Vila3D aparece no brinde?','Só se você quiser. Para agências e revendas, o brinde sai apenas com a marca do cliente.']];
 document.getElementById('faq').innerHTML=FAQ.map((f,i)=>`<details${i===0?' open':''}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
 /* rolagem: barra de progresso e linha do processo */
@@ -446,6 +491,56 @@ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScrol
 addEventListener('resize',onScroll);
 
 render();onScroll();
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+const stage=document.getElementById('v3stage'),cv=document.getElementById('v3c'),msg=document.getElementById('v3msg');
+const PARTS=[['Preto da base','#141414'],['Azul do preenchimento','#0B1E5B'],['Branco das letras','#F5F5F5']];
+const partsEl=document.getElementById('v3parts');
+partsEl.innerHTML=PARTS.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="false"><i style="background:${p[1]}"></i>${p[0]}</button>`).join('');
+let started=false;
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!started){started=true;boot().catch(err=>{console.error(err);msg.textContent='Não foi possível carregar o modelo 3D.';});}},{rootMargin:'400px'});
+io.observe(stage);
+async function boot(){
+  const THREE=await import('three');
+  const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
+  const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(32,1,1,2000);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x9aa3ab,1.6));
+  const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(60,120,80);scene.add(key);
+  const rim=new THREE.DirectionalLight(0xffe2cc,1.1);rim.position.set(-90,40,-70);scene.add(rim);
+  const ctl=new OrbitControls(cam,cv);
+  ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=60;ctl.maxDistance=260;ctl.autoRotate=true;ctl.autoRotateSpeed=1.6;
+  const gltf=await new GLTFLoader().loadAsync('modelos/chaveiro-dricar.glb');
+  const root=gltf.scene;const meshes=[];
+  root.traverse(o=>{if(o.isMesh){
+    const g=o.geometry.toNonIndexed();g.computeVertexNormals();o.geometry=g;
+    o.material.transparent=true;o.material.side=THREE.DoubleSide;meshes.push(o);}});
+  root.rotation.x=Math.PI/2.6;
+  scene.add(root);
+  const home=()=>{cam.position.set(0,26,128);ctl.target.set(0,0,0);ctl.update();};home();
+  msg.hidden=true;
+  let explode=0,expTarget=0,focus=-1;
+  const btnExp=document.getElementById('v3exp'),btnRot=document.getElementById('v3rot');
+  btnExp.onclick=()=>{expTarget=expTarget?0:1;btnExp.setAttribute('aria-pressed',!!expTarget);btnExp.textContent=expTarget?'Juntar as camadas':'Separar as camadas';};
+  btnRot.onclick=()=>{ctl.autoRotate=!ctl.autoRotate;btnRot.setAttribute('aria-pressed',ctl.autoRotate);};
+  document.getElementById('v3reset').onclick=()=>{home();expTarget=0;btnExp.setAttribute('aria-pressed','false');btnExp.textContent='Separar as camadas';setFocus(-1);};
+  function setFocus(i){focus=i;partsEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));}
+  partsEl.onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;setFocus(focus===i?-1:i);if(focus>=0&&!expTarget)btnExp.click();}};
+  function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(stage);size();
+  let visible=true;new IntersectionObserver(es=>{visible=es[0].isIntersecting;},{}).observe(stage);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ctl.autoRotate=false;btnRot.setAttribute('aria-pressed','false');}
+  (function loop(){requestAnimationFrame(loop);if(!visible)return;
+    explode+=(expTarget-explode)*.12;
+    meshes.forEach((m,i)=>{m.position.y=i*explode*14;const op=focus<0||focus===i?1:.12;m.material.opacity+=(op-m.material.opacity)*.15;m.material.depthWrite=m.material.opacity>.9;});
+    ctl.update();renderer.render(scene,cam);})();
 }
 </script>
 
