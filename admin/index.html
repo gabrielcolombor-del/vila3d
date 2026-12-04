@@ -71,7 +71,7 @@ main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 64px}
 .sec-head p{color:var(--mute);font-size:14px;margin-top:4px}
 
 /* KPIs */
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;position:relative;overflow:hidden}
 .kpi .l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
 .kpi .v{font:800 26px/1.2 Sora,sans-serif;margin-top:6px;letter-spacing:-.02em}
@@ -151,22 +151,14 @@ details.adv[open] summary{margin-bottom:10px}
 .share span{display:block;height:100%}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:8px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.machines{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
-@media (max-width:400px){.machines{grid-template-columns:1fr}}
-.maq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start}
-.maq .hd{display:flex;justify-content:space-between;gap:8px;align-items:start}
-.maq .val{font:800 22px Sora,sans-serif}
-.maq .ok{font:700 11px 'JetBrains Mono',monospace;color:var(--ok);background:#e6f4ec;border-radius:6px;padding:3px 8px}
 .bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--al)}
 .bar span{display:block;height:100%}
-.split2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.split2>div{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--mute)}
-.split2 b{display:block;font:700 13px Sora,sans-serif;color:var(--ink);margin-bottom:4px}
-.maq details summary{cursor:pointer;font-size:13px;font-weight:600}
-.pays{list-style:none;padding:0;margin:8px 0 0;font-size:13px}
-.pays li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
 .note{background:#fff7f0;border:1px solid #ffd2b0;border-radius:10px;padding:10px 12px;font-size:13px;color:#7a3a0a}
+.debt-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 12px}
+.debt-nums .l{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.debt-nums b{font:800 26px/1.2 Sora,sans-serif;letter-spacing:-.02em}
+@media (max-width:640px){.debt-nums{grid-template-columns:1fr}}
+.ok{font:700 11px 'JetBrains Mono',monospace;color:var(--ok);background:#e6f4ec;border-radius:6px;padding:3px 8px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--g);color:#f2f3f4;padding:12px 18px;border-radius:10px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:100;border-left:4px solid var(--or);max-width:calc(100vw - 32px)}
 </style>
 </head>
@@ -205,7 +197,7 @@ details.adv[open] summary{margin-bottom:10px}
     <div class="in" role="tablist">
       <button class="tab" role="tab" aria-selected="true" data-tab="dash">Painel</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="fin">Livro de contas</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="maq">Máquinas e lojas</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="maq">Dívida e lojas</button>
     </div>
   </nav>
 
@@ -220,6 +212,7 @@ details.adv[open] summary{margin-bottom:10px}
         <div class="kpi"><div class="l">Custos e compras</div><div class="v" id="kpi-expenses">R$ 0,00</div><div class="s" id="kpi-costs-count">0 lançamentos</div></div>
         <div class="kpi hl"><div class="l">Resultado do caixa</div><div class="v" id="kpi-profit">R$ 0,00</div><div class="s" id="kpi-margin">Vendas menos custos lançados</div></div>
         <div class="kpi" title="Soma do lucro calculado em cada venda: receita menos filamento, máquina, trabalho, embalagem, frete e taxa"><div class="l">Lucro dos pedidos</div><div class="v" id="kpi-orders-profit">R$ 0,00</div><div class="s" id="kpi-orders-count">0 pedidos com custos</div></div>
+        <div class="kpi" title="Impressoras e filamento pagos pela Saving Throw"><div class="l">Falta devolver à Saving Throw</div><div class="v" id="kpi-debt">R$ 0,00</div><div class="s" id="kpi-debt-sub">de R$ 0,00</div></div>
         <div class="kpi"><div class="l">Ticket médio</div><div class="v" id="kpi-ticket">R$ 0,00</div><div class="s" id="kpi-pieces">0 peças vendidas</div></div>
       </div>
       <div class="grid2">
@@ -274,7 +267,28 @@ details.adv[open] summary{margin-bottom:10px}
     </section>
     <!-- MÁQUINAS E LOJAS -->
     <section id="sec-maq" hidden>
-      <div class="sec-head">
+      <div class="debt card" id="debt-card">
+        <div class="sec-head" style="margin:0">
+          <div><h2>Dívida da Vila3D com a Saving Throw</h2>
+          <p>Impressoras e filamento que a Saving Throw pagou. O que sobra das vendas da Vila3D, depois dos custos dela, volta para a Saving Throw até quitar.</p></div>
+          <span class="ok" id="debt-done" hidden>QUITADA</span>
+        </div>
+        <div class="debt-nums">
+          <div><span class="l">Dívida</span><b id="debt-total">R$ 0,00</b></div>
+          <div><span class="l">Já devolvido</span><b id="debt-paid" class="pos">R$ 0,00</b></div>
+          <div><span class="l">Falta</span><b id="debt-left">R$ 0,00</b></div>
+        </div>
+        <div class="bar" style="height:16px"><span id="debt-bar" style="width:0;background:var(--or)"></span></div>
+        <p class="sub" id="debt-pct" style="margin-top:6px"></p>
+      </div>
+
+      <div class="stores" style="margin-top:12px">
+        <div class="store" style="--c:var(--or)"><div class="l"><span>Saldo da Vila3D</span></div><div class="v" id="bal-v3d">R$ 0,00</div><div class="s">Vendas, menos custos, menos a dívida. Desde o início.</div></div>
+        <div class="store" style="--c:var(--g)"><div class="l"><span>Saldo da Saving Throw</span></div><div class="v" id="bal-st">—</div><div class="s" id="bal-st-sub">Vendas dela, menos custos, mais o que a Vila3D devolveu.</div></div>
+      </div>
+      <p class="note" id="sync-note" hidden></p>
+
+      <div class="sec-head" style="margin-top:28px">
         <div><h2>De onde vem a renda</h2><p id="stores-period">Este mês</p></div>
       </div>
       <div class="stores">
@@ -288,56 +302,37 @@ details.adv[open] summary{margin-bottom:10px}
       </div>
 
       <div class="sec-head">
-        <div><h2>Máquinas compartilhadas</h2><p>A dívida de cada máquina é dividida entre as lojas pelo rateio, até ser quitada. Pagamento da Vila3D entra sozinho no livro de contas.</p></div>
-        <button class="btn b-dark" type="button" id="btn-machine">+ Máquina</button>
+        <div><h2>Itens da dívida</h2><p>O que a Saving Throw pagou e é da Vila3D. Corrija ou acrescente se precisar.</p></div>
+        <button class="btn b-dark" type="button" id="btn-debt-item">+ Item</button>
       </div>
-      <div class="kpis" id="maq-totals"></div>
-      <div class="machines" id="machines"></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Data</th><th>Item</th><th>Tipo</th><th class="num">Valor</th><th></th></tr></thead>
+          <tbody id="tbody-debt"></tbody>
+        </table>
+      </div>
     </section>
   </main>
 </div>
 
-<!-- MODAL: MÁQUINA -->
-<dialog id="modal-machine" aria-labelledby="machine-title" style="width:min(560px,calc(100vw - 24px))">
-  <form id="form-machine" method="dialog">
-    <div class="m-head"><h3 id="machine-title">Nova máquina</h3><button class="icon" type="button" data-close aria-label="Fechar">✕</button></div>
+<!-- MODAL: ITEM DA DÍVIDA -->
+<dialog id="modal-debt" aria-labelledby="debt-title" style="width:min(520px,calc(100vw - 24px))">
+  <form id="form-debt" method="dialog">
+    <div class="m-head"><h3 id="debt-title">Item da dívida</h3><button class="icon" type="button" data-close aria-label="Fechar">✕</button></div>
     <div class="m-body">
-      <input type="hidden" id="mq-id">
-      <div><label for="mq-nome">Máquina</label><input id="mq-nome" maxlength="160" placeholder="Ex: Bambu Lab A1 Combo" required></div>
-      <div class="row2">
-        <div><label for="mq-valor">Valor total (R$)</label><input type="number" min="0" step="0.01" id="mq-valor" required></div>
-        <div><label for="mq-data">Data da compra</label><input type="date" id="mq-data" required></div>
+      <input type="hidden" id="dbt-id">
+      <div><label for="dbt-desc">Item</label><input id="dbt-desc" maxlength="200" placeholder="Ex: Filamento PLA preto" required></div>
+      <div class="row3">
+        <div><label for="dbt-cat">Tipo</label><select id="dbt-cat"></select></div>
+        <div><label for="dbt-valor">Valor (R$)</label><input type="number" min="0" step="0.01" id="dbt-valor" required></div>
+        <div><label for="dbt-data">Data</label><input type="date" id="dbt-data" required></div>
       </div>
-      <div>
-        <label for="mq-rateio">Parte da Vila3D na dívida: <span id="mq-rateio-txt">50% Vila3D · 50% Saving Throw</span></label>
-        <input type="range" min="0" max="100" step="5" id="mq-rateio" value="50" style="padding:0;border:0;accent-color:var(--or)">
-      </div>
-      <div><label for="mq-origem">Como foi comprada</label><input id="mq-origem" maxlength="160" placeholder="Ex: cartão em 10x, caixa da Saving Throw"></div>
-      <div><label for="mq-obs">Observação</label><input id="mq-obs" maxlength="500" placeholder="Opcional"></div>
     </div>
     <div class="m-foot"><button class="btn b-line" type="button" data-close>Cancelar</button><button class="btn b-dark" type="submit">Salvar</button></div>
   </form>
 </dialog>
 
-<!-- MODAL: PAGAMENTO DE MÁQUINA -->
-<dialog id="modal-pay" aria-labelledby="pay-title" style="width:min(520px,calc(100vw - 24px))">
-  <form id="form-pay" method="dialog">
-    <div class="m-head"><h3 id="pay-title">Pagamento</h3><button class="icon" type="button" data-close aria-label="Fechar">✕</button></div>
-    <div class="m-body">
-      <input type="hidden" id="pay-machine">
-      <p class="hint" id="pay-hint"></p>
-      <div><label for="pay-loja">Dinheiro saiu de</label>
-        <select id="pay-loja"><option value="vila3d">Vila3D</option><option value="savingthrow">Saving Throw</option><option value="rateio">As duas, pelo rateio</option></select></div>
-      <div class="row2">
-        <div><label for="pay-valor">Valor (R$)</label><input type="number" min="0.01" step="0.01" id="pay-valor" required></div>
-        <div><label for="pay-data">Data</label><input type="date" id="pay-data" required></div>
-      </div>
-      <div><label for="pay-obs">Observação</label><input id="pay-obs" maxlength="300" placeholder="Ex: parcela 3/10"></div>
-      <p class="hint" id="pay-split"></p>
-    </div>
-    <div class="m-foot"><button class="btn b-line" type="button" data-close>Cancelar</button><button class="btn b-or" type="submit">Registrar pagamento</button></div>
-  </form>
-</dialog>
+
 
 <!-- MODAL: NOVA VENDA -->
 <dialog id="modal-sale" aria-labelledby="sale-title">
@@ -523,6 +518,10 @@ details.adv[open] summary{margin-bottom:10px}
       state.rows = data.financeiro || [];
       if (data.categorias) fillCategories(data.categorias);
       renderKpis(data.kpis || {});
+      if (data.divida) {
+        $('kpi-debt').textContent = data.divida.quitada ? 'Quitada' : brl(data.divida.restante);
+        $('kpi-debt-sub').textContent = 'devolvido ' + brl(data.divida.pago) + ' de ' + brl(data.divida.total);
+      }
       renderCharts(data.charts || {});
       renderTable();
     } catch (e) {
@@ -772,18 +771,42 @@ details.adv[open] summary{margin-bottom:10px}
     finally { btn.disabled = false; }
   });
 
-  // ---------- máquinas e lojas ----------
-  var NOMES = { vila3d: 'Vila3D', savingthrow: 'Saving Throw' };
-  var CORES = { vila3d: O, savingthrow: G };
-  state.machines = [];
+  // ---------- dívida e lojas ----------
+  var debt = { items: [] };
 
   async function refreshMachines() {
     try {
-      var d = await api('GET', '/api/admin/machines?mes=' + encodeURIComponent($('period').value));
-      state.machines = d.machines || [];
+      var d = await api('GET', '/api/admin/debt?mes=' + encodeURIComponent($('period').value));
+      debt = d.divida || { items: [] };
+      if (d.categorias && !$('dbt-cat').options.length) $('dbt-cat').innerHTML = d.categorias.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('');
+      renderDebt(debt, d.lojas || {});
       renderStores(d.lojas || {});
-      renderMachines(d.machines || [], d.totals || {});
     } catch (e) { toast(e.message); }
+  }
+
+  function renderDebt(dv, l) {
+    $('debt-total').textContent = brl(dv.total);
+    $('debt-paid').textContent = brl(dv.pago);
+    $('debt-left').textContent = brl(dv.restante);
+    var pct = dv.total > 0 ? Math.min(100, dv.pago / dv.total * 100) : 0;
+    $('debt-bar').style.width = pct.toFixed(2) + '%';
+    $('debt-pct').textContent = Math.round(pct) + '% devolvido à Saving Throw';
+    $('debt-done').hidden = !dv.quitada;
+    var bv = $('bal-v3d'); bv.textContent = brl(l.vila3d && l.vila3d.saldo); bv.className = 'v ' + (((l.vila3d || {}).saldo || 0) >= 0 ? 'pos' : 'neg');
+    var st = l.savingthrow || {};
+    var bs = $('bal-st');
+    if (st.connected) {
+      bs.textContent = brl(st.saldo); bs.className = 'v ' + (st.saldo >= 0 ? 'pos' : 'neg');
+      $('bal-st-sub').textContent = 'Sem o reembolso seria ' + brl(st.saldoProprio) + '. A Vila3D já devolveu ' + brl(dv.pago) + '.';
+    } else { bs.textContent = '—'; bs.className = 'v'; }
+    var note = $('sync-note');
+    if (st.connected && st.sync && !st.sync.synced) { note.textContent = st.sync.error || 'Não foi possível atualizar o reembolso no banco da Saving Throw.'; note.hidden = false; }
+    else note.hidden = true;
+    $('tbody-debt').innerHTML = dv.items.length ? dv.items.map(function (it) {
+      return '<tr><td class="mono" style="font-size:12px;white-space:nowrap">' + fmtDate(it.data) + '</td><td style="font-weight:600">' + esc(it.descricao) + '</td>' +
+        '<td><span class="cat">' + esc(it.categoria) + '</span></td><td class="num"><b>' + brl(it.valor) + '</b></td>' +
+        '<td style="white-space:nowrap"><button class="icon" data-editd="' + esc(it.id) + '" aria-label="Editar item" title="Editar">✎</button><button class="icon" data-deld="' + esc(it.id) + '" aria-label="Excluir item" title="Excluir">🗑</button></td></tr>';
+    }).join('') : '<tr><td colspan="5" class="empty">Nenhum item na dívida.</td></tr>';
   }
 
   function renderStores(l, attempt) {
@@ -793,20 +816,17 @@ details.adv[open] summary{margin-bottom:10px}
     var pct = function (x) { return total > 0 ? Math.round(x / total * 100) + '% da renda' : ''; };
     $('st-v3d-rev').textContent = brl(v.receita);
     $('st-v3d-share').textContent = pct(v.receita || 0);
-    $('st-v3d-sub').textContent = plural(v.vendas || 0, 'venda', 'vendas') + ' · ' + brl(v.maquinasNoPeriodo) + ' pagos em máquinas';
+    $('st-v3d-sub').textContent = plural(v.vendas || 0, 'venda', 'vendas') + ' · custos ' + brl(v.custos);
     if (st.connected) {
       $('st-st-rev').textContent = brl(st.receita);
       $('st-st-share').textContent = pct(st.receita || 0);
-      $('st-st-sub').textContent = plural(st.vendas || 0, 'venda', 'vendas') + ' · ' + brl(st.maquinasNoPeriodo) + ' pagos em máquinas';
+      $('st-st-sub').textContent = plural(st.vendas || 0, 'venda', 'vendas') + ' · custos ' + brl(st.custos) + ' · sem contar o reembolso';
       $('st-note').hidden = true;
     } else {
-      $('st-st-rev').textContent = '—';
-      $('st-st-share').textContent = '';
-      $('st-st-sub').textContent = brl(st.maquinasNoPeriodo) + ' pagos em máquinas';
-      $('st-note').textContent = st.error || 'As vendas da Saving Throw aparecem aqui quando o banco dela for ligado (variável ST_DATABASE_URL na Vercel, só leitura). Os pagamentos de máquina já funcionam.';
+      $('st-st-rev').textContent = '—'; $('st-st-share').textContent = ''; $('st-st-sub').textContent = '';
+      $('st-note').textContent = st.error || 'As vendas da Saving Throw aparecem aqui quando o banco dela estiver ligado (ST_DATABASE_URL na Vercel).';
       $('st-note').hidden = false;
     }
-
     if (typeof window.Chart === 'undefined') {
       if ((attempt || 0) < 20) setTimeout(function () { renderStores(l, (attempt || 0) + 1); }, 250);
       return;
@@ -832,112 +852,29 @@ details.adv[open] summary{margin-bottom:10px}
     });
   }
 
-  function renderMachines(ms, t) {
-    var kpi = function (l, v, s, cls) { return '<div class="kpi ' + (cls || '') + '"><div class="l">' + l + '</div><div class="v">' + v + '</div><div class="s">' + s + '</div></div>'; };
-    $('maq-totals').innerHTML = ms.length ? (
-      kpi('Valor das máquinas', brl(t.valor), plural(ms.length, 'máquina', 'máquinas')) +
-      kpi('Já pago', brl(t.pago && t.pago.total), (t.valor > 0 ? Math.round(t.pago.total / t.valor * 100) : 0) + '% quitado') +
-      kpi('Falta pagar', brl(t.restante), 'das duas lojas juntas', 'hl') +
-      kpi('Falta da Vila3D', brl(t.faltaVila3d), 'pago ' + brl(t.pago && t.pago.vila3d) + ' de ' + brl(t.cotas && t.cotas.vila3d)) +
-      kpi('Falta da Saving Throw', brl(t.faltaSavingThrow), 'pago ' + brl(t.pago && t.pago.savingthrow) + ' de ' + brl(t.cotas && t.cotas.savingthrow))
-    ) : '';
-    if (!ms.length) {
-      $('machines').innerHTML = '<div class="card empty" style="grid-column:1/-1">Nenhuma máquina cadastrada. Clique em <b>+ Máquina</b> para lançar a primeira impressora.</div>';
-      return;
-    }
-    $('machines').innerHTML = ms.map(function (m) {
-      var w = function (x) { return m.valor > 0 ? Math.min(100, x / m.valor * 100).toFixed(2) : 0; };
-      var side = function (k) {
-        var f = m.falta[k];
-        var status = f > 0.004 ? 'falta ' + brl(f) : f < -0.004 ? 'pagou ' + brl(-f) + ' a mais' : 'parte quitada';
-        return '<div><b><span class="dot" style="background:' + CORES[k] + '"></span>' + NOMES[k] + ' · ' + (k === 'vila3d' ? m.rateio_v3d : 100 - m.rateio_v3d) + '%</b>' +
-          'Parte: ' + brl(m.cotas[k]) + '<br>Pago: ' + brl(m.pago[k]) + '<br>' + status + '</div>';
-      };
-      var pays = m.pagamentos.slice().reverse().map(function (p) {
-        return '<li><span><span class="dot" style="background:' + CORES[p.loja] + '"></span>' + fmtDate(p.data) + ' · ' + NOMES[p.loja] + (p.obs ? ' <span class="sub">· ' + esc(p.obs) + '</span>' : '') + '</span>' +
-          '<span><b>' + brl(p.valor) + '</b> <button class="icon" data-delpay="' + esc(p.id) + '" aria-label="Excluir pagamento" title="Excluir pagamento">✕</button></span></li>';
-      }).join('');
-      return '<article class="maq">' +
-        '<div class="hd"><div><h3>' + esc(m.nome) + '</h3><div class="sub">Comprada em ' + fmtDate(m.data_compra) + (m.origem ? ' · ' + esc(m.origem) : '') + '</div></div>' +
-        (m.quitada ? '<span class="ok">QUITADA</span>' : '<div style="text-align:right"><div class="val">' + brl(m.restante) + '</div><div class="sub">falta de ' + brl(m.valor) + '</div></div>') + '</div>' +
-        '<div class="bar" title="Pago pela Vila3D, pela Saving Throw e o que falta"><span style="width:' + w(m.pago.vila3d) + '%;background:' + O + '"></span><span style="width:' + w(m.pago.savingthrow) + '%;background:' + G + '"></span></div>' +
-        '<div class="split2">' + side('vila3d') + side('savingthrow') + '</div>' +
-        (m.obs ? '<p class="sub">' + esc(m.obs) + '</p>' : '') +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-          (m.quitada ? '' : '<button class="btn b-or" type="button" data-pay="' + esc(m.id) + '">Registrar pagamento</button>') +
-          '<button class="btn b-line" type="button" data-editm="' + esc(m.id) + '">Editar</button>' +
-          '<button class="icon" type="button" data-delm="' + esc(m.id) + '" aria-label="Excluir máquina" title="Excluir máquina">🗑</button></div>' +
-        (pays ? '<details><summary>' + plural(m.pagamentos.length, 'pagamento', 'pagamentos') + '</summary><ul class="pays">' + pays + '</ul></details>' : '') +
-        '</article>';
-    }).join('');
+  function openDebt(it) {
+    $('debt-title').textContent = it ? 'Editar item da dívida' : 'Novo item da dívida';
+    $('dbt-id').value = it ? it.id : ''; $('dbt-desc').value = it ? it.descricao : '';
+    $('dbt-valor').value = it ? it.valor : ''; $('dbt-data').value = it ? it.data : todayStr();
+    if (it) $('dbt-cat').value = it.categoria;
+    $('modal-debt').showModal(); $('dbt-desc').focus();
   }
-
-  function rateioTxt() { var v = +$('mq-rateio').value; $('mq-rateio-txt').textContent = v + '% Vila3D · ' + (100 - v) + '% Saving Throw'; }
-  $('mq-rateio').addEventListener('input', rateioTxt);
-  function openMachine(m) {
-    $('machine-title').textContent = m ? 'Editar máquina' : 'Nova máquina';
-    $('mq-id').value = m ? m.id : '';
-    $('mq-nome').value = m ? m.nome : ''; $('mq-valor').value = m ? m.valor : '';
-    $('mq-data').value = m ? m.data_compra : todayStr(); $('mq-rateio').value = m ? m.rateio_v3d : 50;
-    $('mq-origem').value = m && m.origem ? m.origem : ''; $('mq-obs').value = m && m.obs ? m.obs : '';
-    rateioTxt(); $('modal-machine').showModal(); $('mq-nome').focus();
-  }
-  $('btn-machine').addEventListener('click', function () { openMachine(null); });
-  $('form-machine').addEventListener('submit', async function (e) {
-    e.preventDefault();
-    var id = $('mq-id').value;
-    try {
-      await api('POST', '/api/admin/machines', {
-        action: id ? 'editar_maquina' : 'maquina', id: id, nome: $('mq-nome').value, valor: $('mq-valor').value,
-        data_compra: $('mq-data').value, rateio_v3d: $('mq-rateio').value, origem: $('mq-origem').value, obs: $('mq-obs').value,
-      });
-      $('modal-machine').close(); toast(id ? 'Máquina atualizada.' : 'Máquina cadastrada.'); refreshMachines();
-    } catch (ex) { toast(ex.message); }
-  });
-
-  function paySplit() {
-    var m = state.machines.find(function (x) { return x.id === $('pay-machine').value; }); if (!m) return;
-    var v = parseFloat($('pay-valor').value) || 0, lj = $('pay-loja').value;
-    if (lj === 'rateio') {
-      var a = Math.round(v * m.rateio_v3d) / 100;
-      $('pay-split').textContent = 'Vila3D paga ' + brl(a) + ' (vai para o livro de contas) e a Saving Throw paga ' + brl(v - a) + '.';
-    } else if (lj === 'vila3d') $('pay-split').textContent = 'Entra no livro de contas da Vila3D como custo "Impressora e peças".';
-    else $('pay-split').textContent = 'Lance também como custo no painel da Saving Throw, para o caixa de lá bater.';
-  }
-  $('pay-loja').addEventListener('change', paySplit);
-  $('pay-valor').addEventListener('input', paySplit);
-
-  $('machines').addEventListener('click', async function (e) {
+  $('btn-debt-item').addEventListener('click', function () { openDebt(null); });
+  $('tbody-debt').addEventListener('click', async function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    var find = function (id) { return state.machines.find(function (x) { return x.id === id; }); };
-    if (b.dataset.pay) {
-      var m = find(b.dataset.pay);
-      $('pay-machine').value = m.id; $('pay-title').textContent = 'Pagamento · ' + m.nome;
-      $('pay-hint').textContent = 'Falta ' + brl(m.restante) + '. Vila3D: ' + brl(Math.max(0, m.falta.vila3d)) + ' · Saving Throw: ' + brl(Math.max(0, m.falta.savingthrow)) + '.';
-      $('pay-valor').value = ''; $('pay-valor').max = m.restante; $('pay-obs').value = ''; $('pay-data').value = todayStr(); $('pay-loja').value = 'vila3d';
-      paySplit(); $('modal-pay').showModal(); $('pay-valor').focus();
-    }
-    if (b.dataset.editm) openMachine(find(b.dataset.editm));
-    if (b.dataset.delm) {
-      var mm = find(b.dataset.delm);
-      if (!confirm('Excluir a máquina "' + mm.nome + '" e todos os pagamentos dela? As parcelas da Vila3D saem do livro de contas também.')) return;
-      try { await api('DELETE', '/api/admin/machines?tipo=maquina&id=' + encodeURIComponent(mm.id)); toast('Máquina excluída.'); refreshMachines(); } catch (ex) { toast(ex.message); }
-    }
-    if (b.dataset.delpay) {
-      if (!confirm('Excluir este pagamento? Se foi da Vila3D, o custo sai do livro de contas também.')) return;
-      try { await api('DELETE', '/api/admin/machines?tipo=pagamento&id=' + encodeURIComponent(b.dataset.delpay)); toast('Pagamento excluído.'); refreshMachines(); } catch (ex) { toast(ex.message); }
+    var it = debt.items.find(function (x) { return x.id === (b.dataset.editd || b.dataset.deld); });
+    if (b.dataset.editd) openDebt(it);
+    if (b.dataset.deld) {
+      if (!confirm('Tirar "' + it.descricao + '" da dívida?')) return;
+      try { await api('DELETE', '/api/admin/debt?id=' + encodeURIComponent(it.id)); toast('Item removido da dívida.'); refreshMachines(); } catch (ex) { toast(ex.message); }
     }
   });
-  $('form-pay').addEventListener('submit', async function (e) {
+  $('form-debt').addEventListener('submit', async function (e) {
     e.preventDefault();
+    var id = $('dbt-id').value;
     try {
-      var d = await api('POST', '/api/admin/machines', {
-        action: 'pagamento', machine_id: $('pay-machine').value, loja: $('pay-loja').value,
-        valor: $('pay-valor').value, data: $('pay-data').value, obs: $('pay-obs').value,
-      });
-      $('modal-pay').close();
-      toast('Pagamento registrado: ' + d.partes.map(function (p) { return p.loja + ' ' + brl(p.valor); }).join(' + ') + '.');
-      refreshMachines();
+      await api(id ? 'PUT' : 'POST', '/api/admin/debt', { id: id, descricao: $('dbt-desc').value, categoria: $('dbt-cat').value, valor: $('dbt-valor').value, data: $('dbt-data').value });
+      $('modal-debt').close(); toast(id ? 'Item atualizado.' : 'Item incluído na dívida.'); refreshMachines();
     } catch (ex) { toast(ex.message); }
   });
 

@@ -54,40 +54,68 @@ async function ensureSchema() {
     );
     CREATE INDEX IF NOT EXISTS v3d_login_attempts_lookup ON v3d_login_attempts (key, created_at);
 
-    -- Máquinas compartilhadas entre Vila3D e Saving Throw: a dívida é dividida até quitar.
-    CREATE TABLE IF NOT EXISTS v3d_machines (
+    -- Dívida da Vila3D com a Saving Throw: o que a Saving Throw pagou e é da Vila3D
+    -- (impressoras e filamento). As vendas da Vila3D vão abatendo até quitar.
+    CREATE TABLE IF NOT EXISTS v3d_debt_items (
       id VARCHAR(64) PRIMARY KEY,
-      nome VARCHAR(160) NOT NULL,
+      descricao VARCHAR(200) NOT NULL,
+      categoria VARCHAR(40) NOT NULL DEFAULT 'Impressora',
       valor NUMERIC(12,2) NOT NULL CHECK (valor >= 0),
-      data_compra DATE NOT NULL DEFAULT CURRENT_DATE,
-      -- Parte da dívida que cabe à Vila3D (%). O resto é da Saving Throw.
-      rateio_v3d NUMERIC(5,2) NOT NULL DEFAULT 50 CHECK (rateio_v3d BETWEEN 0 AND 100),
-      origem VARCHAR(160),
-      obs TEXT,
-      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-    );
-    CREATE TABLE IF NOT EXISTS v3d_machine_payments (
-      id VARCHAR(64) PRIMARY KEY,
-      machine_id VARCHAR(64) NOT NULL REFERENCES v3d_machines(id) ON DELETE CASCADE,
-      loja VARCHAR(20) NOT NULL CHECK (loja IN ('vila3d', 'savingthrow')),
-      valor NUMERIC(12,2) NOT NULL CHECK (valor > 0),
       data DATE NOT NULL DEFAULT CURRENT_DATE,
-      obs TEXT,
-      -- Pagamento feito pela Vila3D também vira um custo no livro de contas (este é o id dele).
-      finance_id VARCHAR(64),
+      st_ref VARCHAR(100),
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
-    CREATE INDEX IF NOT EXISTS v3d_machine_payments_machine ON v3d_machine_payments (machine_id, data);
+    CREATE TABLE IF NOT EXISTS v3d_meta (key VARCHAR(60) PRIMARY KEY, value TEXT, updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
   `);
   // Só o servidor usa estas tabelas. Num banco Supabase, isso impede que a API pública
   // (chave anon) leia ou escreva qualquer coisa nelas. Em outros Postgres não faz mal.
   await pool.query(`
     ALTER TABLE v3d_finance ENABLE ROW LEVEL SECURITY;
     ALTER TABLE v3d_login_attempts ENABLE ROW LEVEL SECURITY;
-    ALTER TABLE v3d_machines ENABLE ROW LEVEL SECURITY;
-    ALTER TABLE v3d_machine_payments ENABLE ROW LEVEL SECURITY;
+    ALTER TABLE v3d_debt_items ENABLE ROW LEVEL SECURITY;
+    ALTER TABLE v3d_meta ENABLE ROW LEVEL SECURITY;
   `);
+  await seedDebt();
   schemaReady = true;
+}
+
+/*
+ * Dívida inicial, combinada com o Gabriel em 04/12/2026: as duas impressoras FDM e o filamento
+ * comprados pela Saving Throw (ids de st_finance em st_ref). O resto fica só na Saving Throw.
+ * Entra uma vez só: se um item for apagado depois, não volta.
+ */
+const DEBT_SEED = [
+  ['Impressora Creality K1 SE', 'Impressora', 1150.0, '2026-11-11', null],
+  ['Impressora Bambu Lab A1 Combo', 'Impressora', 4089.0, '2026-11-16', null],
+  ['Filamento PLA', 'Filamento', 73.41, '2026-11-11', 'gasto_1794422676371_ygst2'],
+  ['Filamento PLA Gpr3d', 'Filamento', 99.65, '2026-11-11', 'gasto_1794422869077_l0r15'],
+  ['Filamento PLA FlashForge', 'Filamento', 96.64, '2026-11-11', 'gasto_1794422891716_vxo8w'],
+  ['Filamentos PETG - 8 rolos', 'Filamento', 500.0, '2026-11-16', 'gasto_1794855293556_wc6th'],
+];
+
+async function seedDebt() {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const { rowCount } = await client.query(
+      `INSERT INTO v3d_meta (key, value) VALUES ('debt_seeded', '2026-12-04') ON CONFLICT (key) DO NOTHING`,
+    );
+    if (rowCount === 1) {
+      for (let i = 0; i < DEBT_SEED.length; i++) {
+        const [descricao, categoria, valor, data, ref] = DEBT_SEED[i];
+        await client.query(
+          `INSERT INTO v3d_debt_items (id, descricao, categoria, valor, data, st_ref) VALUES ($1, $2, $3, $4, $5, $6)`,
+          [`divida_inicial_${i + 1}`, descricao, categoria, valor, data, ref],
+        );
+      }
+    }
+    await client.query('COMMIT');
+  } catch (e) {
+    await client.query('ROLLBACK');
+    throw e;
+  } finally {
+    client.release();
+  }
 }
 
 module.exports = { pool, ensureSchema };

@@ -2,6 +2,8 @@ const crypto = require('node:crypto');
 const { pool, ensureSchema } = require('../_lib/db');
 const { isAdminRequest, noStore } = require('../_lib/auth');
 const { computeOrder, sanitizeOrder } = require('../../admin/calc.js');
+const { debtStatus } = require('../_lib/debt');
+const { syncReimbursement } = require('../_lib/savingthrow');
 
 /*
  * Livro de contas da Vila3D: vendas (com cálculo de lucro por pedido) e custos
@@ -74,7 +76,7 @@ async function list(req, res) {
   itemsParams.push(limit, (page - 1) * limit);
   itemsSql += ` ORDER BY data DESC, created_at DESC LIMIT $${itemsParams.length - 1} OFFSET $${itemsParams.length}`;
 
-  const [itemsRes, kpiRes, costCatRes, clientsRes, monthlyRes] = await Promise.all([
+  const [itemsRes, kpiRes, costCatRes, clientsRes, monthlyRes, divida] = await Promise.all([
     pool.query(itemsSql, itemsParams),
     pool.query(
       `SELECT
@@ -109,6 +111,7 @@ async function list(req, res) {
         WHERE data >= date_trunc('month', CURRENT_DATE) - INTERVAL '11 months'
         GROUP BY 1 ORDER BY 1`,
     ),
+    debtStatus(),
   ]);
 
   const k = kpiRes.rows[0] || {};
@@ -139,6 +142,7 @@ async function list(req, res) {
       monthly: monthlyRes.rows.map((r) => ({ mes: r.mes, receita: parseFloat(r.receita) || 0, custos: parseFloat(r.custos) || 0 })),
       topClients: clientsRes.rows.map((r) => ({ cliente: r.cliente, total: parseFloat(r.total) || 0, pedidos: parseInt(r.n, 10) || 0 })),
     },
+    divida: { total: divida.total, pago: divida.pago, restante: divida.restante, saldo: divida.saldo, quitada: divida.quitada },
     categorias: CATEGORIAS_CUSTO,
   });
 }
@@ -224,20 +228,12 @@ async function update(req, res) {
     [validDate(b.data), tipo, text(b.descricao, 300), valor, categoria, text(b.cliente, 160) || null, text(b.produto, 300) || null, String(b.id)],
   );
   if (rows.length === 0) return res.status(404).json({ error: 'Lançamento não encontrado.' });
-  // Parcela de máquina editada no livro: o pagamento da máquina acompanha (valor e data).
-  if (tipo === 'Custo' && valor > 0) {
-    await pool.query('UPDATE v3d_machine_payments SET valor = $1, data = $2::date WHERE finance_id = $3', [valor, rows[0].data, rows[0].id]);
-  } else {
-    await pool.query('DELETE FROM v3d_machine_payments WHERE finance_id = $1', [rows[0].id]);
-  }
   return res.status(200).json({ success: true, updated: rows[0] });
 }
 
 async function remove(req, res) {
   const id = (req.query || {}).id;
   if (!id) return res.status(400).json({ error: 'ID obrigatório' });
-  // Se o custo era a parcela de uma máquina, o pagamento sai junto (senão a dívida ficaria abatida).
-  await pool.query('DELETE FROM v3d_machine_payments WHERE finance_id = $1', [String(id)]);
   await pool.query('DELETE FROM v3d_finance WHERE id = $1', [String(id)]);
   return res.status(200).json({ success: true });
 }
@@ -250,9 +246,19 @@ module.exports = async function handler(req, res) {
   try {
     await ensureSchema();
     if (req.method === 'GET') return await list(req, res);
-    if (req.method === 'POST') return await create(req, res);
-    if (req.method === 'PUT') return await update(req, res);
-    if (req.method === 'DELETE') return await remove(req, res);
+    // Toda venda ou custo muda o quanto a Vila3D já devolveu: acerta o reembolso na Saving Throw.
+    // A resposta só sai depois do acerto (na Vercel, a função pode parar assim que responde).
+    const syncAfter = (fn) => async (q, r) => {
+      const send = r.json.bind(r);
+      let body;
+      r.json = (b) => { body = b; return r; };
+      await fn(q, r);
+      if (r.statusCode < 300) await syncReimbursement((await debtStatus()).pago);
+      return send(body);
+    };
+    if (req.method === 'POST') return await syncAfter(create)(req, res);
+    if (req.method === 'PUT') return await syncAfter(update)(req, res);
+    if (req.method === 'DELETE') return await syncAfter(remove)(req, res);
     return res.status(405).json({ error: 'Método não permitido' });
   } catch (e) {
     console.error(e);

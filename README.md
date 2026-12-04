@@ -17,9 +17,10 @@ Página estática (`index.html`), publicada na Vercel a cada push na branch `mai
   peça; calcula filamento, energia, desgaste, trabalho, modelagem, embalagem, frete e taxa, e
   mostra o lucro antes de salvar. O servidor recalcula tudo ao gravar (`admin/calc.js` roda nos dois
   lados).
-- **Máquinas e lojas**: impressoras compartilhadas com a Saving Throw. Cada máquina tem um rateio
-  (% da dívida que é da Vila3D). Os pagamentos dizem de qual loja saiu o dinheiro, e pagamento da
-  Vila3D entra sozinho no livro de contas. Mostra também a renda de cada loja lado a lado.
+- **Dívida e lojas**: a dívida da Vila3D com a Saving Throw (as duas impressoras FDM e o filamento
+  que a Saving Throw pagou, R$ 6.008,70 no início). O que sobra das vendas da Vila3D, depois dos
+  custos dela, abate a dívida e volta para a Saving Throw; as vendas da Saving Throw só abatem o
+  negativo dela. Mostra o saldo e a renda de cada loja lado a lado.
 
 ### Como funciona
 
@@ -37,9 +38,10 @@ Página estática (`index.html`), publicada na Vercel a cada push na branch `mai
 | `DATABASE_URL` | String de conexão do Postgres da Vila3D. No Supabase: **Connect → Transaction pooler** (porta 6543), com a senha do banco. |
 | `ADMIN_USER`, `ADMIN_PASS` | Login do `/admin`. |
 | `JWT_SECRET` | Texto aleatório com 16+ caracteres para assinar o login. |
-| `ST_DATABASE_URL` | Opcional. Conexão **só leitura** ao banco da Saving Throw, para mostrar a renda dela. |
+| `ST_DATABASE_URL` | Conexão ao banco da Saving Throw com o usuário `vila3d_leitura`: lê `st_finance` e grava só a linha `vila3d_reembolso` (o total já devolvido pela Vila3D). |
 
-Usuário só leitura no banco da Saving Throw (rodar no SQL Editor de lá, trocando a senha):
+Usuário da Vila3D no banco da Saving Throw (rodar no SQL Editor de lá, trocando a senha). Ele lê
+`st_finance` e só pode criar/alterar a linha do reembolso:
 
 ```sql
 CREATE ROLE vila3d_leitura LOGIN PASSWORD 'troque-esta-senha';
@@ -47,7 +49,14 @@ GRANT USAGE ON SCHEMA public TO vila3d_leitura;
 GRANT SELECT ON st_finance TO vila3d_leitura;
 -- st_finance tem RLS ligado: sem esta política o usuário enxerga zero linhas.
 CREATE POLICY vila3d_leitura_select ON st_finance FOR SELECT TO vila3d_leitura USING (true);
+GRANT INSERT, UPDATE ON st_finance TO vila3d_leitura;
+CREATE POLICY vila3d_reembolso_insert ON st_finance FOR INSERT TO vila3d_leitura WITH CHECK (id = 'vila3d_reembolso');
+CREATE POLICY vila3d_reembolso_update ON st_finance FOR UPDATE TO vila3d_leitura
+  USING (id = 'vila3d_reembolso') WITH CHECK (id = 'vila3d_reembolso');
 ```
+
+No painel da Saving Throw, essa linha aparece como venda "Reembolso Vila3D" e sobe sozinha a cada
+venda da Vila3D até quitar a dívida.
 
 `ST_DATABASE_URL` fica `postgresql://vila3d_leitura.<ref-do-projeto>:<senha>@<host-do-pooler>:6543/postgres`.
 
