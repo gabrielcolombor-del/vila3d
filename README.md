@@ -45,6 +45,8 @@ Usuário só leitura no banco da Saving Throw (rodar no SQL Editor de lá, troca
 CREATE ROLE vila3d_leitura LOGIN PASSWORD 'troque-esta-senha';
 GRANT USAGE ON SCHEMA public TO vila3d_leitura;
 GRANT SELECT ON st_finance TO vila3d_leitura;
+-- st_finance tem RLS ligado: sem esta política o usuário enxerga zero linhas.
+CREATE POLICY vila3d_leitura_select ON st_finance FOR SELECT TO vila3d_leitura USING (true);
 ```
 
 `ST_DATABASE_URL` fica `postgresql://vila3d_leitura.<ref-do-projeto>:<senha>@<host-do-pooler>:6543/postgres`.
