@@ -1,0 +1,9 @@
+{
+  "name": "vila3d",
+  "private": true,
+  "description": "Site da Vila3D (HTML estático) + painel /admin com API na Vercel",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}
