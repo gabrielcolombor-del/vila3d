@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#16181b">
+<title>Vila3D · Painel de custos</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20104%20112%22%3E%3Crect%20x%3D%22-4%22%20y%3D%220%22%20width%3D%22112%22%20height%3D%22112%22%20rx%3D%2222%22%20fill%3D%22%2316181b%22/%3E%3Cpath%20d%3D%22M5%20104%20H32.5%20L39.5%2041%20H35%20V35%20H41%20V22%20L50%2012.5%20L59%2022%20V35%20H65%20V41%20H60.5%20L67.5%20104%22%20fill%3D%22none%22%20stroke%3D%22%23f2f3f4%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M67.5%20104%20H86%22%20stroke%3D%22%23ff7a1a%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2228%22%20r%3D%225%22%20fill%3D%22%23ff7a1a%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+<script src="/admin/calc.js"></script>
+<style>
+/* Painel interno da Vila3D. Mesma identidade do site (Bico): grafite, laranja PLA, alumínio. */
+:root{--g:#16181b;--g2:#1f2226;--ink:#16181b;--mute:#5a6168;--line:#e2e5e8;--panel:#f3f4f5;--al:#e9ebed;--or:#ff7a1a;--ord:#c75608;--ok:#1d7a46;--bad:#c62828;--bg:#fafafa}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{margin:0;font-family:Sora,sans-serif;letter-spacing:-.02em;line-height:1.15}
+h2{font-weight:800;font-size:22px}
+h3{font-weight:600;font-size:16px}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.mono{font-family:'JetBrains Mono',monospace}
+.wm{font:800 22px/1 Sora,sans-serif;letter-spacing:-.03em;color:#f2f3f4}
+.wm b{color:var(--or)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:28px;height:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border-radius:10px;border:2px solid transparent;font:600 14px Sora,sans-serif;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.icon:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.b-or{background:var(--or);color:var(--g)}
+.b-or:hover{background:#ff8c3a}
+.b-dark{background:var(--g);color:#f2f3f4}
+.b-line{border-color:var(--line);background:#fff}
+.b-line:hover{border-color:var(--ink)}
+.b-ghost{border-color:#3a3f45;color:#f2f3f4;background:transparent}
+.b-ghost:hover{border-color:#f2f3f4}
+label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-bottom:4px}
+input,select,textarea{width:100%;min-height:40px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-size:14px}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;background:var(--g);padding:24px}
+#login .box{width:min(380px,100%);background:var(--g2);border:1px solid #2a2e33;border-radius:16px;padding:28px;color:#f2f3f4}
+#login .box p{color:#9aa3ab;font-size:14px;margin:8px 0 20px}
+#login label{color:#9aa3ab}
+#login input{background:#121417;border-color:#2a2e33;color:#f2f3f4}
+#login input:focus{border-color:var(--or)}
+#login .err{color:#ff8a80;font-size:13px;margin-top:10px}
+#login .btn{width:100%;margin-top:16px}
+#login .back{display:block;text-align:center;margin-top:18px;color:#9aa3ab;font-size:13px}
+
+/* topo */
+.top{background:var(--g);color:#f2f3f4;padding:0 max(4vw,16px)}
+.top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap;padding:10px 0}
+.top .tag{font:500 12px 'JetBrains Mono',monospace;color:#9aa3ab;border:1px solid #2a2e33;border-radius:6px;padding:3px 8px}
+.top .sp{flex:1}
+.top select{width:auto;min-height:38px;background:#121417;border-color:#2a2e33;color:#f2f3f4}
+@media (max-width:640px){.top .tag{display:none}.top .sp{display:none}.top .in{gap:8px}.top .brand{flex:1 1 100%}.top select{flex:1}}
+.tabs{background:var(--g);padding:0 max(4vw,16px);border-top:1px solid #2a2e33}
+.tabs .in{max-width:1240px;margin:0 auto;display:flex;gap:4px;overflow-x:auto}
+.tab{background:none;border:0;color:#9aa3ab;padding:14px 16px;font:600 14px Sora,sans-serif;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tab[aria-selected=true]{color:#f2f3f4;border-bottom-color:var(--or)}
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 64px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head p{color:var(--mute);font-size:14px;margin-top:4px}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;position:relative;overflow:hidden}
+.kpi .l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.kpi .v{font:800 26px/1.2 Sora,sans-serif;margin-top:6px;letter-spacing:-.02em}
+.kpi .s{font-size:12px;color:var(--mute);margin-top:2px}
+.kpi.hl{background:var(--g);border-color:var(--g);color:#f2f3f4}
+.kpi.hl .l,.kpi.hl .s{color:#9aa3ab}
+.kpi.hl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--or)}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.kpi.hl .pos{color:#7ee2a8}.kpi.hl .neg{color:#ff8a80}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+.chart{position:relative;height:280px;margin-top:12px}
+.empty{color:var(--mute);font-size:14px;text-align:center;padding:28px 8px}
+.toplist{list-style:none;margin:12px 0 0;padding:0}
+.toplist li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.toplist li:first-child{border-top:0}
+.toplist .n{color:var(--mute);font-size:12px}
+
+/* formulário de custo */
+.form-row{display:grid;grid-template-columns:130px 2fr 1.2fr 1fr 1fr auto;gap:10px;align-items:end}
+@media (max-width:980px){.form-row{grid-template-columns:1fr 1fr}.form-row .wide{grid-column:1/-1}}
+
+/* tabela */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#9aa3ab;background:var(--g);padding:12px 14px;font-weight:700;white-space:nowrap}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+tr:hover td{background:#fff7f0}
+td.num,th.num{text-align:right;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.pill.venda{background:#fff1e6;color:var(--ord)}
+.pill.custo{background:var(--al);color:#3a3f45}
+.cat{font-size:11px;font-weight:600;color:var(--mute)}
+.sub{color:var(--mute);font-size:12px}
+.icon{background:none;border:0;padding:6px;border-radius:6px;cursor:pointer;color:var(--mute)}
+.icon:hover{background:var(--panel);color:var(--ink)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filters select{width:auto}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--mute)}
+
+/* modais */
+dialog{border:0;border-radius:16px;padding:0;width:min(920px,calc(100vw - 24px));max-height:calc(100vh - 24px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(22,24,27,.6)}
+.m-head{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--g);color:#f2f3f4;padding:16px 20px;position:sticky;top:0;z-index:2}
+.m-head .icon{color:#9aa3ab}.m-head .icon:hover{background:#2a2e33;color:#fff}
+.m-body{padding:20px;display:grid;gap:16px}
+.m-foot{display:flex;justify-content:flex-end;gap:8px;padding:16px 20px;border-top:1px solid var(--line);position:sticky;bottom:0;background:#fff}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.row2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (max-width:640px){.row3,.row2{grid-template-columns:1fr}}
+.item{display:grid;grid-template-columns:repeat(5,1fr) auto;gap:8px;align-items:end;background:var(--panel);border-radius:10px;padding:10px}
+.item .nm{grid-column:1/-2}
+.item label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:760px){.item{grid-template-columns:1fr 1fr 1fr}.item .nm{grid-column:1/3}}
+.item input{min-height:36px;padding:6px 8px;font-size:13px}
+.costs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media (max-width:760px){.costs{grid-template-columns:repeat(2,1fr)}}
+details.adv summary{cursor:pointer;font:600 14px Sora,sans-serif;padding:4px 0}
+details.adv[open] summary{margin-bottom:10px}
+.hint{font-size:12px;color:var(--mute)}
+.split{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}
+@media (max-width:760px){.split{grid-template-columns:1fr}}
+.summary{background:var(--g);color:#f2f3f4;border-radius:12px;padding:16px;font-size:13px;position:sticky;top:76px}
+.summary .r{display:flex;justify-content:space-between;gap:8px;padding:3px 0;color:#c9ced3}
+.summary .r.b{color:#fff;font-weight:700}
+.summary hr{border:0;border-top:1px solid #2a2e33;margin:8px 0}
+.summary .lucro{display:flex;justify-content:space-between;align-items:baseline;font:800 20px Sora,sans-serif;margin-top:8px}
+.summary .meta{font:500 11px 'JetBrains Mono',monospace;color:#9aa3ab;margin-top:6px}
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media (max-width:760px){.stores{grid-template-columns:1fr}}
+.store{border-radius:14px;padding:18px;border:1px solid var(--line);background:#fff;position:relative;overflow:hidden}
+.store::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.store .l{font:600 15px Sora,sans-serif;display:flex;justify-content:space-between;gap:8px}
+.store .v{font:800 28px/1.2 Sora,sans-serif;margin-top:8px;letter-spacing:-.02em}
+.store .s{font-size:13px;color:var(--mute);margin-top:4px}
+.share{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--al);margin-top:8px}
+.share span{display:block;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--al)}
+.bar span{display:block;height:100%}
+.note{background:#fff7f0;border:1px solid #ffd2b0;border-radius:10px;padding:10px 12px;font-size:13px;color:#7a3a0a}
+.debt-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 12px}
+.debt-nums .l{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.debt-nums b{font:800 26px/1.2 Sora,sans-serif;letter-spacing:-.02em}
+@media (max-width:640px){.debt-nums{grid-template-columns:1fr}}
+.ok{font:700 11px 'JetBrains Mono',monospace;color:var(--ok);background:#e6f4ec;border-radius:6px;padding:3px 8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--g);color:#f2f3f4;padding:12px 18px;border-radius:10px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:100;border-left:4px solid var(--or);max-width:calc(100vw - 32px)}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="login">
+  <form class="box" id="login-form" autocomplete="on">
+    <a class="brand" href="/" id="login-brand"></a>
+    <h2 style="margin-top:20px">Painel de custos</h2>
+    <p>Área interna da Vila3D. Entre com o usuário e a senha configurados na Vercel.</p>
+    <label for="username">Usuário</label>
+    <input id="username" name="username" autocomplete="username" required>
+    <div style="height:12px"></div>
+    <label for="password">Senha</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <p class="err" id="login-error" hidden></p>
+    <button class="btn b-or" type="submit">Entrar</button>
+    <a class="back" href="/">← Voltar para o site</a>
+  </form>
+</section>
+
+<!-- PAINEL -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="in">
+      <a class="brand" href="/" id="top-brand" title="Abrir o site"></a>
+      <span class="tag">admin · custos</span>
+      <span class="sp"></span>
+      <select id="period" aria-label="Período"></select>
+      <button class="btn b-or" type="button" id="btn-sale">+ Nova venda</button>
+      <button class="btn b-ghost" type="button" id="btn-logout">Sair</button>
+    </div>
+  </header>
+  <nav class="tabs" aria-label="Seções">
+    <div class="in" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="dash">Painel</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="fin">Livro de contas</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="maq">Dívida e lojas</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- PAINEL GERAL -->
+    <section id="sec-dash">
+      <div class="sec-head">
+        <div><h2>Como a loja está indo</h2><p id="dash-period-label">Este mês</p></div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="l">Vendas</div><div class="v" id="kpi-revenue">R$ 0,00</div><div class="s" id="kpi-sales-count">0 vendas</div></div>
+        <div class="kpi"><div class="l">Custos e compras</div><div class="v" id="kpi-expenses">R$ 0,00</div><div class="s" id="kpi-costs-count">0 lançamentos</div></div>
+        <div class="kpi hl"><div class="l">Resultado do caixa</div><div class="v" id="kpi-profit">R$ 0,00</div><div class="s" id="kpi-margin">Vendas menos custos lançados</div></div>
+        <div class="kpi" title="Soma do lucro calculado em cada venda: receita menos filamento, máquina, trabalho, embalagem, frete e taxa"><div class="l">Lucro dos pedidos</div><div class="v" id="kpi-orders-profit">R$ 0,00</div><div class="s" id="kpi-orders-count">0 pedidos com custos</div></div>
+        <div class="kpi" title="Impressoras e filamento pagos pela Saving Throw"><div class="l">Falta devolver à Saving Throw</div><div class="v" id="kpi-debt">R$ 0,00</div><div class="s" id="kpi-debt-sub">de R$ 0,00</div></div>
+        <div class="kpi"><div class="l">Ticket médio</div><div class="v" id="kpi-ticket">R$ 0,00</div><div class="s" id="kpi-pieces">0 peças vendidas</div></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h3>Vendas x custos nos últimos 12 meses</h3>
+          <div class="chart"><canvas id="chart-monthly"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Para onde vai o dinheiro</h3>
+          <div class="chart"><canvas id="chart-costs"></canvas></div>
+          <p class="empty" id="costs-empty" hidden>Nenhum custo lançado no período.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3>Clientes que mais compraram</h3>
+        <ul class="toplist" id="top-clients"></ul>
+      </div>
+    </section>
+
+    <!-- LIVRO DE CONTAS -->
+    <section id="sec-fin" hidden>
+      <div class="card" style="margin-bottom:16px">
+        <h3 style="margin-bottom:12px">Lançar compra ou despesa</h3>
+        <form id="form-cost" class="form-row">
+          <div><label for="cost-date">Data</label><input type="date" id="cost-date" required></div>
+          <div class="wide"><label for="cost-desc">Descrição</label><input id="cost-desc" placeholder="Ex: 3 rolos PLA preto 1 kg" maxlength="300" required></div>
+          <div><label for="cost-cat">Categoria</label><select id="cost-cat"></select></div>
+          <div><label for="cost-supplier">Fornecedor</label><input id="cost-supplier" placeholder="Opcional" maxlength="160"></div>
+          <div><label for="cost-value">Valor (R$)</label><input type="number" id="cost-value" min="0" step="0.01" placeholder="0,00" required></div>
+          <div><button class="btn b-dark" type="submit">Lançar</button></div>
+        </form>
+      </div>
+
+      <div class="sec-head">
+        <div><h2>Livro de contas</h2><p>Tudo que entrou e saiu da Vila3D. Clique no lápis para corrigir um lançamento.</p></div>
+        <div class="filters">
+          <select id="fin-type" aria-label="Tipo">
+            <option value="all">Vendas e custos</option>
+            <option value="Venda">Só vendas</option>
+            <option value="Custo">Só custos</option>
+          </select>
+          <button class="btn b-line" type="button" id="btn-csv">Baixar CSV</button>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Data</th><th>Tipo</th><th>Descrição</th><th>Categoria</th><th class="num">Valor</th><th class="num">Lucro</th><th></th></tr></thead>
+          <tbody id="tbody-fin"><tr><td colspan="7" class="empty">Carregando…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="pager"><span id="fin-count"></span><span><button class="btn b-line" id="fin-prev" type="button">Anterior</button> <button class="btn b-line" id="fin-next" type="button">Próxima</button></span></div>
+    </section>
+    <!-- MÁQUINAS E LOJAS -->
+    <section id="sec-maq" hidden>
+      <div class="debt card" id="debt-card">
+        <div class="sec-head" style="margin:0">
+          <div><h2>Dívida da Vila3D com a Saving Throw</h2>
+          <p>Impressoras e filamento que a Saving Throw pagou. O que sobra das vendas da Vila3D, depois dos custos dela, volta para a Saving Throw até quitar.</p></div>
+          <span class="ok" id="debt-done" hidden>QUITADA</span>
+        </div>
+        <div class="debt-nums">
+          <div><span class="l">Dívida</span><b id="debt-total">R$ 0,00</b></div>
+          <div><span class="l">Já devolvido</span><b id="debt-paid" class="pos">R$ 0,00</b></div>
+          <div><span class="l">Falta</span><b id="debt-left">R$ 0,00</b></div>
+        </div>
+        <div class="bar" style="height:16px"><span id="debt-bar" style="width:0;background:var(--or)"></span></div>
+        <p class="sub" id="debt-pct" style="margin-top:6px"></p>
+      </div>
+
+      <div class="stores" style="margin-top:12px">
+        <div class="store" style="--c:var(--or)"><div class="l"><span>Saldo da Vila3D</span></div><div class="v" id="bal-v3d">R$ 0,00</div><div class="s">Vendas, menos custos, menos a dívida. Desde o início.</div></div>
+        <div class="store" style="--c:var(--g)"><div class="l"><span>Saldo da Saving Throw</span></div><div class="v" id="bal-st">—</div><div class="s" id="bal-st-sub">Vendas dela, menos custos, mais o que a Vila3D devolveu.</div></div>
+      </div>
+      <p class="note" id="sync-note" hidden></p>
+
+      <div class="sec-head" style="margin-top:28px">
+        <div><h2>De onde vem a renda</h2><p id="stores-period">Este mês</p></div>
+      </div>
+      <div class="stores">
+        <div class="store" style="--c:var(--or)"><div class="l"><span>Vila3D</span><span class="sub" id="st-v3d-share"></span></div><div class="v" id="st-v3d-rev">R$ 0,00</div><div class="s" id="st-v3d-sub"></div></div>
+        <div class="store" style="--c:var(--g)"><div class="l"><span>Saving Throw</span><span class="sub" id="st-st-share"></span></div><div class="v" id="st-st-rev">R$ 0,00</div><div class="s" id="st-st-sub"></div></div>
+      </div>
+      <p class="note" id="st-note" hidden></p>
+      <div class="card" style="margin-bottom:24px">
+        <h3>Vendas por loja nos últimos 12 meses</h3>
+        <div class="chart"><canvas id="chart-stores"></canvas></div>
+      </div>
+
+      <div class="sec-head">
+        <div><h2>Itens da dívida</h2><p>O que a Saving Throw pagou e é da Vila3D. Corrija ou acrescente se precisar.</p></div>
+        <button class="btn b-dark" type="button" id="btn-debt-item">+ Item</button>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Data</th><th>Item</th><th>Tipo</th><th class="num">Valor</th><th></th></tr></thead>
+          <tbody id="tbody-debt"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- MODAL: ITEM DA DÍVIDA -->
+<dialog id="modal-debt" aria-labelledby="debt-title" style="width:min(520px,calc(100vw - 24px))">
+  <form id="form-debt" method="dialog">
+    <div class="m-head"><h3 id="debt-title">Item da dívida</h3><button class="icon" type="button" data-close aria-label="Fechar">✕</button></div>
+    <div class="m-body">
+      <input type="hidden" id="dbt-id">
+      <div><label for="dbt-desc">Item</label><input id="dbt-desc" maxlength="200" placeholder="Ex: Filamento PLA preto" required></div>
+      <div class="row3">
+        <div><label for="dbt-cat">Tipo</label><select id="dbt-cat"></select></div>
+        <div><label for="dbt-valor">Valor (R$)</label><input type="number" min="0" step="0.01" id="dbt-valor" required></div>
+        <div><label for="dbt-data">Data</label><input type="date" id="dbt-data" required></div>
+      </div>
+    </div>
+    <div class="m-foot"><button class="btn b-line" type="button" data-close>Cancelar</button><button class="btn b-dark" type="submit">Salvar</button></div>
+  </form>
+</dialog>
+
+
+
+<!-- MODAL: NOVA VENDA -->
+<dialog id="modal-sale" aria-labelledby="sale-title">
+  <form id="form-sale" method="dialog">
+    <div class="m-head"><h3 id="sale-title">Nova venda</h3><button class="icon" type="button" data-close aria-label="Fechar">✕</button></div>
+    <div class="m-body">
+      <div class="row3">
+        <div><label for="sale-client">Cliente / empresa</label><input id="sale-client" maxlength="160" placeholder="Ex: Dri-Car" required list="client-list"><datalist id="client-list"></datalist></div>
+        <div><label for="sale-date">Data</label><input type="date" id="sale-date" required></div>
+        <div><label for="sale-channel">Canal</label>
+          <select id="sale-channel"><option>WhatsApp</option><option>Instagram</option><option>Indicação</option><option>Site</option><option>Evento</option><option>Outro</option></select></div>
+      </div>
+      <div class="split">
+        <div style="display:grid;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><h3>Itens do pedido</h3><button class="btn b-line" type="button" id="btn-add-item">+ Item</button></div>
+          <div id="sale-items" style="display:grid;gap:8px"></div>
+          <p class="hint">Filamento, horas e extra são <b>por peça</b> (extra = argola, ímã, saquinho). Pegue no fatiador: tempo e gramas do lote divididos pelas peças da mesa.</p>
+          <details class="adv" id="sale-costs-box">
+            <summary>Custos do pedido</summary>
+            <div class="costs">
+              <div><label for="c-modelagem">Modelagem (R$)</label><input type="number" min="0" step="0.01" id="c-modelagem" data-cost="modelagem"></div>
+              <div><label for="c-embalagem">Embalagem (R$)</label><input type="number" min="0" step="0.01" id="c-embalagem" data-cost="embalagem"></div>
+              <div><label for="c-frete">Frete pago (R$)</label><input type="number" min="0" step="0.01" id="c-frete" data-cost="frete"></div>
+              <div><label for="c-taxaPct">Taxa (%)</label><input type="number" min="0" max="100" step="0.1" id="c-taxaPct" data-cost="taxaPct" title="Maquininha, marketplace ou nota"></div>
+              <div><label for="c-desconto">Desconto (R$)</label><input type="number" min="0" step="0.01" id="c-desconto" data-cost="desconto"></div>
+            </div>
+            <h3 style="margin:16px 0 10px;font-size:14px">Custos da oficina <span class="hint">(ficam salvos para as próximas vendas)</span></h3>
+            <div class="costs">
+              <div><label for="c-filamentoKg">Filamento (R$/kg)</label><input type="number" min="0" step="0.01" id="c-filamentoKg" data-cost="filamentoKg"></div>
+              <div><label for="c-energiaHora">Energia (R$/h)</label><input type="number" min="0" step="0.01" id="c-energiaHora" data-cost="energiaHora"></div>
+              <div><label for="c-desgasteHora" title="Bico, mesa, correias e a impressora se pagando">Desgaste (R$/h)</label><input type="number" min="0" step="0.01" id="c-desgasteHora" data-cost="desgasteHora"></div>
+              <div><label for="c-perdaPct" title="Falhas, testes e amostras">Perdas (%)</label><input type="number" min="0" max="100" step="0.5" id="c-perdaPct" data-cost="perdaPct"></div>
+              <div><label for="c-trabalhoPorPeca" title="Retirar da mesa, acabamento, montar argola">Trabalho/peça (R$)</label><input type="number" min="0" step="0.01" id="c-trabalhoPorPeca" data-cost="trabalhoPorPeca"></div>
+            </div>
+          </details>
+          <div><label for="sale-obs">Observação</label><input id="sale-obs" maxlength="500" placeholder="Opcional: cor, nota fiscal, prazo…"></div>
+        </div>
+        <aside class="summary" id="sale-summary" aria-live="polite"></aside>
+      </div>
+    </div>
+    <div class="m-foot"><button class="btn b-line" type="button" data-close>Cancelar</button><button class="btn b-or" type="submit" id="btn-save-sale">Registrar venda</button></div>
+  </form>
+</dialog>
+
+<!-- MODAL: EDITAR LANÇAMENTO -->
+<dialog id="modal-edit" aria-labelledby="edit-title" style="width:min(560px,calc(100vw - 24px))">
+  <form id="form-edit" method="dialog">
+    <div class="m-head"><h3 id="edit-title">Editar lançamento</h3><button class="icon" type="button" data-close aria-label="Fechar">✕</button></div>
+    <div class="m-body">
+      <input type="hidden" id="edit-id">
+      <div class="row2">
+        <div><label for="edit-date">Data</label><input type="date" id="edit-date" required></div>
+        <div><label for="edit-type">Tipo</label><select id="edit-type"><option value="Venda">Venda</option><option value="Custo">Custo</option></select></div>
+      </div>
+      <div><label for="edit-desc">Descrição</label><input id="edit-desc" maxlength="300" required></div>
+      <div class="row2">
+        <div id="edit-cat-wrap"><label for="edit-cat">Categoria</label><select id="edit-cat"></select></div>
+        <div><label for="edit-value">Valor (R$)</label><input type="number" min="0" step="0.01" id="edit-value" required></div>
+      </div>
+      <div class="row2">
+        <div><label for="edit-client" id="edit-client-label">Cliente</label><input id="edit-client" maxlength="160"></div>
+        <div id="edit-prod-wrap"><label for="edit-prod">Produto</label><input id="edit-prod" maxlength="300"></div>
+      </div>
+      <p class="hint" id="edit-hint"></p>
+    </div>
+    <div class="m-foot"><button class="btn b-line" type="button" data-close>Cancelar</button><button class="btn b-dark" type="submit">Salvar</button></div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  var Calc = window.V3DCalc;
+  var O = '#ff7a1a', G = '#16181b';
+  var mark = function (ink, acc) {
+    return '<svg viewBox="0 0 104 112" aria-hidden="true"><circle cx="50" cy="28" r="13" fill="' + acc + '" opacity=".18"/><path d="M5 104 H32.5 L39.5 41 H35 V35 H41 V22 L50 12.5 L59 22 V35 H65 V41 H60.5 L67.5 104" fill="none" stroke="' + ink + '" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M67.5 104 H86" stroke="' + acc + '" stroke-width="6.5" stroke-linecap="round"/><circle cx="50" cy="28" r="4.6" fill="' + acc + '"/><rect x="83" y="79" width="18" height="10" rx="2" fill="' + ink + '"/><path d="M85.5 89 H98.5 L93.6 97.5 H90.4Z" fill="' + ink + '"/><path d="M92 97.5 V101" stroke="' + acc + '" stroke-width="3.4" stroke-linecap="round"/></svg>';
+  };
+  var brand = mark('#f2f3f4', O) + '<span class="wm">vila3d<b>_</b></span>';
+  document.getElementById('login-brand').innerHTML = brand;
+  document.getElementById('top-brand').innerHTML = brand;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); };
+  var brl = function (v) { return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
+  var plural = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); };
+  var todayStr = function () { return new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date()); };
+  var fmtDate = function (d) { var p = String(d || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : esc(d); };
+  var MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  var MESES_LONGOS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+  var TOKEN_KEY = 'v3dAdminToken';
+  var COSTS_KEY = 'v3d-sale-costs';
+  var token = localStorage.getItem(TOKEN_KEY);
+  var state = { tab: 'dash', finPage: 1, finLimit: 50, rows: [], categorias: [], clients: [] };
+  var charts = {};
+
+  function toast(msg) {
+    var t = document.createElement('div');
+    t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 3500);
+  }
+
+  async function api(method, path, body) {
+    var res = await fetch(path, {
+      method: method,
+      headers: Object.assign({ 'Authorization': 'Bearer ' + token }, body ? { 'Content-Type': 'application/json' } : {}),
+      body: body ? JSON.stringify(body) : undefined,
+      cache: 'no-store',
+    });
+    if (res.status === 401) { logout(); throw new Error('Sessão expirada. Entre de novo.'); }
+    var data = await res.json().catch(function () { return {}; });
+    if (!res.ok) throw new Error(data.error || ('Erro ' + res.status));
+    return data;
+  }
+
+  // ---------- login ----------
+  $('login-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var err = $('login-error'); err.hidden = true;
+    var btn = e.submitter; if (btn) btn.disabled = true;
+    try {
+      var res = await fetch('/api/admin/login', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: $('username').value, password: $('password').value }),
+      });
+      var data = await res.json().catch(function () { return {}; });
+      if (!res.ok) throw new Error(data.error || 'Não foi possível entrar.');
+      token = data.token; localStorage.setItem(TOKEN_KEY, token);
+      $('password').value = '';
+      showApp();
+    } catch (ex) { err.textContent = ex.message; err.hidden = false; }
+    finally { if (btn) btn.disabled = false; }
+  });
+
+  function logout() {
+    token = null; localStorage.removeItem(TOKEN_KEY);
+    fetch('/api/admin/logout', { method: 'POST' }).catch(function () {});
+    $('app').hidden = true; $('login').hidden = false;
+  }
+  $('btn-logout').addEventListener('click', logout);
+
+  function showApp() {
+    $('login').hidden = true; $('app').hidden = false;
+    refresh();
+  }
+
+  // ---------- período ----------
+  (function buildPeriods() {
+    var sel = $('period'); var now = new Date(todayStr() + 'T12:00:00');
+    var opts = [];
+    for (var i = 0; i < 18; i++) {
+      var d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      var v = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      opts.push('<option value="' + v + '">' + (i === 0 ? 'Este mês' : MESES_LONGOS[d.getMonth()] + ' ' + d.getFullYear()) + '</option>');
+    }
+    opts.push('<option value="all">Desde o início</option>');
+    sel.innerHTML = opts.join('');
+  })();
+  $('period').addEventListener('change', function () { state.finPage = 1; refresh(); });
+  function periodLabel() { var s = $('period'); return s.options[s.selectedIndex].text; }
+
+  // ---------- abas ----------
+  document.querySelectorAll('.tab').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.tab = b.dataset.tab;
+      document.querySelectorAll('.tab').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+      $('sec-dash').hidden = state.tab !== 'dash';
+      $('sec-fin').hidden = state.tab !== 'fin';
+      $('sec-maq').hidden = state.tab !== 'maq';
+      refresh();
+    });
+  });
+
+  // ---------- dados ----------
+  async function refresh() {
+    if (state.tab === 'maq') return refreshMachines();
+    var mes = $('period').value;
+    var tipo = $('fin-type').value;
+    var qs = new URLSearchParams({ mes: mes, tipo: tipo, page: String(state.finPage), limit: String(state.finLimit) });
+    try {
+      var data = await api('GET', '/api/admin/finance?' + qs);
+      state.rows = data.financeiro || [];
+      if (data.categorias) fillCategories(data.categorias);
+      renderKpis(data.kpis || {});
+      if (data.divida) {
+        $('kpi-debt').textContent = data.divida.quitada ? 'Quitada' : brl(data.divida.restante);
+        $('kpi-debt-sub').textContent = 'devolvido ' + brl(data.divida.pago) + ' de ' + brl(data.divida.total);
+      }
+      renderCharts(data.charts || {});
+      renderTable();
+    } catch (e) {
+      $('tbody-fin').innerHTML = '<tr><td colspan="7" class="empty">' + esc(e.message) + '</td></tr>';
+      if (token) toast(e.message);
+    }
+  }
+
+  function fillCategories(cats) {
+    if (state.categorias.join('|') === cats.join('|')) return;
+    state.categorias = cats;
+    var html = cats.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('');
+    $('cost-cat').innerHTML = html; $('edit-cat').innerHTML = html;
+  }
+
+  function renderKpis(k) {
+    $('dash-period-label').textContent = periodLabel();
+    $('kpi-revenue').textContent = brl(k.revenueTotal);
+    $('kpi-sales-count').textContent = plural(k.salesCount || 0, 'venda', 'vendas');
+    $('kpi-expenses').textContent = brl(k.expensesTotal);
+    $('kpi-costs-count').textContent = plural(k.costsCount || 0, 'lançamento', 'lançamentos');
+    var p = $('kpi-profit'); p.textContent = brl(k.netProfit); p.className = 'v ' + ((k.netProfit || 0) >= 0 ? 'pos' : 'neg');
+    var m = k.revenueTotal > 0 ? Math.round(k.netProfit / k.revenueTotal * 100) : null;
+    $('kpi-margin').textContent = m == null ? 'Vendas menos custos lançados' : 'Margem do caixa: ' + m + '%';
+    var op = $('kpi-orders-profit'); op.textContent = brl(k.ordersProfit); op.className = 'v ' + ((k.ordersProfit || 0) >= 0 ? 'pos' : 'neg');
+    var om = k.ordersRevenue > 0 ? ' · ' + Math.round(k.ordersProfit / k.ordersRevenue * 100) + '%' : '';
+    $('kpi-orders-count').textContent = plural(k.ordersWithProfit || 0, 'pedido com custos', 'pedidos com custos') + om;
+    $('kpi-ticket').textContent = brl(k.avgTicket);
+    $('kpi-pieces').textContent = plural(k.pieces || 0, 'peça vendida', 'peças vendidas');
+  }
+
+  function renderCharts(c, attempt) {
+    var tc = c.topClients || [];
+    state.clients = tc.map(function (x) { return x.cliente; });
+    $('top-clients').innerHTML = tc.length
+      ? tc.map(function (x) { return '<li><span>' + esc(x.cliente) + ' <span class="n">' + plural(x.pedidos, 'venda', 'vendas') + '</span></span><b>' + brl(x.total) + '</b></li>'; }).join('')
+      : '<li class="empty" style="justify-content:center;border:0">Nenhuma venda no período.</li>';
+
+    if (typeof window.Chart === 'undefined') {
+      if ((attempt || 0) < 20) setTimeout(function () { renderCharts(c, (attempt || 0) + 1); }, 250);
+      return;
+    }
+    Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+    Chart.defaults.color = '#5a6168';
+
+    // Barras: últimos 12 meses (preenche os meses sem lançamento com zero).
+    var byMonth = {}; (c.monthly || []).forEach(function (r) { byMonth[r.mes] = r; });
+    var now = new Date(todayStr() + 'T12:00:00'); var labels = [], rec = [], cus = [];
+    for (var i = 11; i >= 0; i--) {
+      var d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      var key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      labels.push(MESES[d.getMonth()] + (d.getMonth() === 0 || i === 11 ? '/' + String(d.getFullYear()).slice(2) : ''));
+      rec.push((byMonth[key] || {}).receita || 0); cus.push((byMonth[key] || {}).custos || 0);
+    }
+    if (charts.monthly) charts.monthly.destroy();
+    charts.monthly = new Chart($('chart-monthly'), {
+      type: 'bar',
+      data: { labels: labels, datasets: [
+        { label: 'Vendas', data: rec, backgroundColor: O, borderRadius: 4 },
+        { label: 'Custos', data: cus, backgroundColor: G, borderRadius: 4 },
+      ] },
+      options: { responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: function (x) { return x.dataset.label + ': ' + brl(x.raw); } } } },
+        scales: { y: { ticks: { callback: function (v) { return 'R$ ' + Number(v).toLocaleString('pt-BR'); } }, grid: { color: '#eef0f2' } }, x: { grid: { display: false } } } },
+    });
+
+    var cc = c.costCategories || {}; var cl = Object.keys(cc);
+    $('costs-empty').hidden = cl.length > 0;
+    $('chart-costs').parentElement.hidden = cl.length === 0;
+    if (charts.costs) charts.costs.destroy();
+    if (cl.length) {
+      charts.costs = new Chart($('chart-costs'), {
+        type: 'doughnut',
+        data: { labels: cl, datasets: [{ data: cl.map(function (k) { return cc[k]; }), borderWidth: 2, borderColor: '#fff',
+          backgroundColor: [O, G, '#9aa3ab', '#c75608', '#3a3f45', '#ffb27a', '#5a6168', '#e9ebed', '#7a3a0a', '#2a2e33', '#d0d4d8'] }] },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '62%',
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } }, tooltip: { callbacks: { label: function (x) { return x.label + ': ' + brl(x.raw); } } } } },
+      });
+    }
+  }
+
+  function renderTable() {
+    var tb = $('tbody-fin'); var rows = state.rows;
+    if (!rows.length) {
+      tb.innerHTML = '<tr><td colspan="7" class="empty">Nenhum lançamento em ' + esc(periodLabel().toLowerCase()) + '.</td></tr>';
+    } else {
+      tb.innerHTML = rows.map(function (r) {
+        var venda = r.tipo === 'Venda';
+        var sub = venda ? (r.detalhes && r.detalhes.canal ? 'via ' + esc(r.detalhes.canal) : '') : (r.cliente ? esc(r.cliente) : '');
+        var lucro = r.lucro == null ? '<span class="sub">—</span>'
+          : '<b class="' + (Number(r.lucro) >= 0 ? 'pos' : 'neg') + '">' + brl(r.lucro) + '</b>' +
+            (Number(r.valor) > 0 ? '<div class="sub">' + Math.round(Number(r.lucro) / Number(r.valor) * 100) + '% · custo ' + brl(r.custo_total) + '</div>' : '');
+        return '<tr>' +
+          '<td class="mono" style="font-size:12px;white-space:nowrap">' + fmtDate(r.data) + '</td>' +
+          '<td><span class="pill ' + (venda ? 'venda' : 'custo') + '">' + (venda ? '↑ Venda' : '↓ Custo') + '</span></td>' +
+          '<td><div style="font-weight:600">' + esc(r.descricao) + '</div>' + (sub ? '<div class="sub">' + sub + '</div>' : '') + '</td>' +
+          '<td><span class="cat">' + esc(r.categoria) + '</span></td>' +
+          '<td class="num"><b>' + (venda ? '' : '− ') + brl(r.valor) + '</b></td>' +
+          '<td class="num">' + lucro + '</td>' +
+          '<td style="white-space:nowrap"><button class="icon" data-edit="' + esc(r.id) + '" title="Editar" aria-label="Editar lançamento">✎</button>' +
+          '<button class="icon" data-del="' + esc(r.id) + '" title="Excluir" aria-label="Excluir lançamento">🗑</button></td>' +
+          '</tr>';
+      }).join('');
+    }
+    $('fin-count').textContent = rows.length ? 'Página ' + state.finPage + ' · ' + plural(rows.length, 'lançamento', 'lançamentos') : '';
+    $('fin-prev').disabled = state.finPage <= 1;
+    $('fin-next').disabled = rows.length < state.finLimit;
+  }
+
+  $('fin-type').addEventListener('change', function () { state.finPage = 1; refresh(); });
+  $('fin-prev').addEventListener('click', function () { if (state.finPage > 1) { state.finPage--; refresh(); } });
+  $('fin-next').addEventListener('click', function () { state.finPage++; refresh(); });
+  $('tbody-fin').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.edit) openEdit(b.dataset.edit);
+    if (b.dataset.del) removeRow(b.dataset.del);
+  });
+
+  // CSV do que está na tela (período + filtro), para o contador ou planilha.
+  $('btn-csv').addEventListener('click', function () {
+    var head = ['data', 'tipo', 'descricao', 'categoria', 'cliente_fornecedor', 'valor', 'custo_total', 'lucro'];
+    var q = function (v) { var s = String(v == null ? '' : v); return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    var num = function (v) { return v == null ? '' : String(v).replace('.', ','); };
+    var lines = [head.join(';')].concat(state.rows.map(function (r) {
+      return [r.data, r.tipo, r.descricao, r.categoria, r.cliente, num(r.valor), num(r.custo_total), num(r.lucro)].map(q).join(';');
+    }));
+    var blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'vila3d-contas-' + $('period').value + '.csv'; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  // ---------- lançar custo ----------
+  $('cost-date').value = todayStr();
+  $('form-cost').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = e.submitter; if (btn) btn.disabled = true;
+    try {
+      await api('POST', '/api/admin/finance', {
+        action: 'gasto', data: $('cost-date').value, descricao: $('cost-desc').value,
+        categoria: $('cost-cat').value, fornecedor: $('cost-supplier').value, valor: $('cost-value').value,
+      });
+      toast('Custo lançado.');
+      $('cost-desc').value = ''; $('cost-value').value = ''; $('cost-supplier').value = '';
+      $('cost-desc').focus();
+      refresh();
+    } catch (ex) { toast(ex.message); }
+    finally { if (btn) btn.disabled = false; }
+  });
+
+  // ---------- nova venda ----------
+  var saleItems = [];
+  function newItem() { return { nome: '', quantidade: 50, precoUnit: 0, filamentoG: 0, horas: 0, extra: 0 }; }
+  function savedCosts() {
+    try { return Object.assign({}, Calc.DEFAULT_COSTS, JSON.parse(localStorage.getItem(COSTS_KEY) || '{}')); }
+    catch (e) { return Object.assign({}, Calc.DEFAULT_COSTS); }
+  }
+  function readCosts() {
+    var o = {};
+    document.querySelectorAll('[data-cost]').forEach(function (el) { o[el.dataset.cost] = el.value === '' ? 0 : parseFloat(el.value) || 0; });
+    return o;
+  }
+
+  $('btn-sale').addEventListener('click', function () {
+    saleItems = [newItem()];
+    $('sale-client').value = ''; $('sale-obs').value = ''; $('sale-date').value = todayStr(); $('sale-channel').value = 'WhatsApp';
+    var c = savedCosts();
+    document.querySelectorAll('[data-cost]').forEach(function (el) {
+      var k = el.dataset.cost;
+      el.value = Calc.SAVED_COSTS.indexOf(k) >= 0 ? c[k] : (Calc.DEFAULT_COSTS[k] || 0);
+    });
+    $('client-list').innerHTML = state.clients.map(function (n) { return '<option value="' + esc(n) + '"></option>'; }).join('');
+    renderItems(); updateSummary();
+    $('modal-sale').showModal();
+    $('sale-client').focus();
+  });
+  $('btn-add-item').addEventListener('click', function () { saleItems.push(newItem()); renderItems(); updateSummary(); });
+
+  var FIELDS = [
+    ['nome', 'Item', 'text', 'nm', 'Ex: Chaveiro com logo 5 cm'],
+    ['quantidade', 'Qtd', 'number', '', '1'],
+    ['precoUnit', 'Preço un. (R$)', 'number', '', '0.01'],
+    ['filamentoG', 'Filam. (g)', 'number', '', '0.1'],
+    ['horas', 'Horas', 'number', '', '0.01'],
+    ['extra', 'Extra (R$)', 'number', '', '0.01'],
+  ];
+  function renderItems() {
+    $('sale-items').innerHTML = saleItems.map(function (it, i) {
+      var rm = '<div style="justify-self:end"><button class="icon" type="button" data-rm="' + i + '" ' + (saleItems.length <= 1 ? 'disabled' : '') + ' aria-label="Remover item" title="Remover item">✕</button></div>';
+      return '<div class="item">' + FIELDS.map(function (f, fi) {
+        var id = 'it-' + f[0] + '-' + i;
+        var attrs = f[2] === 'number' ? ' type="number" min="' + (f[0] === 'quantidade' ? 1 : 0) + '" step="' + f[4] + '"' : ' type="text" maxlength="120" placeholder="' + f[4] + '" required';
+        var tip = f[0] === 'filamentoG' ? ' title="Gramas de filamento por peça, com suportes e purga"' : f[0] === 'extra' ? ' title="Custo extra por peça: argola, ímã, adesivo, saquinho individual…"' : f[0] === 'horas' ? ' title="Tempo do lote dividido pelas peças da mesa. Ex: 3 h para 12 chaveiros = 0,25"' : '';
+        return '<div class="' + f[3] + '"><label for="' + id + '"' + tip + '>' + f[1] + '</label><input id="' + id + '" data-i="' + i + '" data-f="' + f[0] + '"' + attrs + ' value="' + esc(it[f[0]]) + '"></div>' + (fi === 0 ? rm : '');
+      }).join('') + '</div>';
+    }).join('');
+  }
+  $('sale-items').addEventListener('input', function (e) {
+    var el = e.target; if (!el.dataset.f) return;
+    var it = saleItems[+el.dataset.i]; if (!it) return;
+    it[el.dataset.f] = el.dataset.f === 'nome' ? el.value : (parseFloat(el.value) || 0);
+    updateSummary();
+  });
+  $('sale-items').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-rm]'); if (!b || saleItems.length <= 1) return;
+    saleItems.splice(+b.dataset.rm, 1); renderItems(); updateSummary();
+  });
+  $('sale-costs-box').addEventListener('input', updateSummary);
+
+  function updateSummary() {
+    var o = Calc.sanitizeOrder(saleItems, readCosts());
+    var r = Calc.computeOrder(o.items, o.costs);
+    var row = function (l, v, cls) { return v || cls ? '<div class="r ' + (cls || '') + '"><span>' + l + '</span><span>' + brl(v) + '</span></div>' : ''; };
+    $('sale-summary').innerHTML =
+      row('Receita · ' + plural(r.pecas, 'peça', 'peças'), r.receita, 'b') +
+      (o.costs.desconto ? '<div class="r"><span>Desconto</span><span>− ' + brl(o.costs.desconto) + '</span></div>' : '') +
+      '<hr>' +
+      row('Filamento', r.custos.filamento, 'x') +
+      row('Energia', r.custos.energia, 'x') +
+      row('Desgaste da máquina', r.custos.desgaste, 'x') +
+      row('Trabalho', r.custos.trabalho, 'x') +
+      row('Extras (argola etc.)', r.custos.extras) +
+      row('Modelagem', r.custos.modelagem) +
+      row('Embalagem', r.custos.embalagem) +
+      row('Frete pago', r.custos.frete) +
+      row('Taxa', r.custos.taxa) +
+      row('Custo total', r.custoTotal, 'b') +
+      '<div class="lucro ' + (r.lucro >= 0 ? 'pos' : 'neg') + '" style="color:' + (r.lucro >= 0 ? '#7ee2a8' : '#ff8a80') + '"><span>Lucro</span><span>' + brl(r.lucro) + '</span></div>' +
+      '<div class="meta">MARGEM ' + Math.round(r.margem * 100) + '% · CUSTO/PEÇA ' + brl(r.custoPorPeca) + '<br>' + r.gramas + ' G · ' + String(r.horas).replace('.', ',') + ' H DE IMPRESSORA (COM PERDAS)</div>';
+  }
+
+  $('form-sale').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var custos = readCosts();
+    var keep = {}; Calc.SAVED_COSTS.forEach(function (k) { keep[k] = custos[k]; });
+    try { localStorage.setItem(COSTS_KEY, JSON.stringify(keep)); } catch (err) {}
+    var btn = $('btn-save-sale'); btn.disabled = true;
+    try {
+      var d = await api('POST', '/api/admin/finance', {
+        action: 'venda', cliente: $('sale-client').value, data: $('sale-date').value, obs: $('sale-obs').value,
+        pedido: { canal: $('sale-channel').value, itens: saleItems, custos: custos },
+      });
+      $('modal-sale').close();
+      toast('Venda registrada: ' + brl(d.valor) + ' · lucro ' + brl(d.lucro) + '.');
+      refresh();
+    } catch (ex) { toast(ex.message); }
+    finally { btn.disabled = false; }
+  });
+
+  // ---------- dívida e lojas ----------
+  var debt = { items: [] };
+
+  async function refreshMachines() {
+    try {
+      var d = await api('GET', '/api/admin/debt?mes=' + encodeURIComponent($('period').value));
+      debt = d.divida || { items: [] };
+      if (d.categorias && !$('dbt-cat').options.length) $('dbt-cat').innerHTML = d.categorias.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('');
+      renderDebt(debt, d.lojas || {});
+      renderStores(d.lojas || {});
+    } catch (e) { toast(e.message); }
+  }
+
+  function renderDebt(dv, l) {
+    $('debt-total').textContent = brl(dv.total);
+    $('debt-paid').textContent = brl(dv.pago);
+    $('debt-left').textContent = brl(dv.restante);
+    var pct = dv.total > 0 ? Math.min(100, dv.pago / dv.total * 100) : 0;
+    $('debt-bar').style.width = pct.toFixed(2) + '%';
+    $('debt-pct').textContent = Math.round(pct) + '% devolvido à Saving Throw';
+    $('debt-done').hidden = !dv.quitada;
+    var bv = $('bal-v3d'); bv.textContent = brl(l.vila3d && l.vila3d.saldo); bv.className = 'v ' + (((l.vila3d || {}).saldo || 0) >= 0 ? 'pos' : 'neg');
+    var st = l.savingthrow || {};
+    var bs = $('bal-st');
+    if (st.connected) {
+      bs.textContent = brl(st.saldo); bs.className = 'v ' + (st.saldo >= 0 ? 'pos' : 'neg');
+      $('bal-st-sub').textContent = 'Sem o reembolso seria ' + brl(st.saldoProprio) + '. A Vila3D já devolveu ' + brl(dv.pago) + '.';
+    } else { bs.textContent = '—'; bs.className = 'v'; }
+    var note = $('sync-note');
+    if (st.connected && st.sync && !st.sync.synced) { note.textContent = st.sync.error || 'Não foi possível atualizar o reembolso no banco da Saving Throw.'; note.hidden = false; }
+    else note.hidden = true;
+    $('tbody-debt').innerHTML = dv.items.length ? dv.items.map(function (it) {
+      return '<tr><td class="mono" style="font-size:12px;white-space:nowrap">' + fmtDate(it.data) + '</td><td style="font-weight:600">' + esc(it.descricao) + '</td>' +
+        '<td><span class="cat">' + esc(it.categoria) + '</span></td><td class="num"><b>' + brl(it.valor) + '</b></td>' +
+        '<td style="white-space:nowrap"><button class="icon" data-editd="' + esc(it.id) + '" aria-label="Editar item" title="Editar">✎</button><button class="icon" data-deld="' + esc(it.id) + '" aria-label="Excluir item" title="Excluir">🗑</button></td></tr>';
+    }).join('') : '<tr><td colspan="5" class="empty">Nenhum item na dívida.</td></tr>';
+  }
+
+  function renderStores(l, attempt) {
+    var v = l.vila3d || {}, st = l.savingthrow || {};
+    $('stores-period').textContent = periodLabel();
+    var total = (v.receita || 0) + (st.connected ? st.receita || 0 : 0);
+    var pct = function (x) { return total > 0 ? Math.round(x / total * 100) + '% da renda' : ''; };
+    $('st-v3d-rev').textContent = brl(v.receita);
+    $('st-v3d-share').textContent = pct(v.receita || 0);
+    $('st-v3d-sub').textContent = plural(v.vendas || 0, 'venda', 'vendas') + ' · custos ' + brl(v.custos);
+    if (st.connected) {
+      $('st-st-rev').textContent = brl(st.receita);
+      $('st-st-share').textContent = pct(st.receita || 0);
+      $('st-st-sub').textContent = plural(st.vendas || 0, 'venda', 'vendas') + ' · custos ' + brl(st.custos) + ' · sem contar o reembolso';
+      $('st-note').hidden = true;
+    } else {
+      $('st-st-rev').textContent = '—'; $('st-st-share').textContent = ''; $('st-st-sub').textContent = '';
+      $('st-note').textContent = st.error || 'As vendas da Saving Throw aparecem aqui quando o banco dela estiver ligado (ST_DATABASE_URL na Vercel).';
+      $('st-note').hidden = false;
+    }
+    if (typeof window.Chart === 'undefined') {
+      if ((attempt || 0) < 20) setTimeout(function () { renderStores(l, (attempt || 0) + 1); }, 250);
+      return;
+    }
+    var mv = {}, ms = {};
+    (v.monthly || []).forEach(function (r) { mv[r.mes] = r.receita; });
+    (st.monthly || []).forEach(function (r) { ms[r.mes] = r.receita; });
+    var now = new Date(todayStr() + 'T12:00:00'); var labels = [], a = [], b = [];
+    for (var i = 11; i >= 0; i--) {
+      var dd = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      var key = dd.getFullYear() + '-' + String(dd.getMonth() + 1).padStart(2, '0');
+      labels.push(MESES[dd.getMonth()] + (dd.getMonth() === 0 || i === 11 ? '/' + String(dd.getFullYear()).slice(2) : ''));
+      a.push(mv[key] || 0); b.push(ms[key] || 0);
+    }
+    if (charts.stores) charts.stores.destroy();
+    var sets = [{ label: 'Vila3D', data: a, backgroundColor: O, borderRadius: 4 }];
+    if (st.connected) sets.push({ label: 'Saving Throw', data: b, backgroundColor: G, borderRadius: 4 });
+    charts.stores = new Chart($('chart-stores'), {
+      type: 'bar', data: { labels: labels, datasets: sets },
+      options: { responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: function (x) { return x.dataset.label + ': ' + brl(x.raw); } } } },
+        scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, grid: { color: '#eef0f2' }, ticks: { callback: function (val) { return 'R$ ' + Number(val).toLocaleString('pt-BR'); } } } } },
+    });
+  }
+
+  function openDebt(it) {
+    $('debt-title').textContent = it ? 'Editar item da dívida' : 'Novo item da dívida';
+    $('dbt-id').value = it ? it.id : ''; $('dbt-desc').value = it ? it.descricao : '';
+    $('dbt-valor').value = it ? it.valor : ''; $('dbt-data').value = it ? it.data : todayStr();
+    if (it) $('dbt-cat').value = it.categoria;
+    $('modal-debt').showModal(); $('dbt-desc').focus();
+  }
+  $('btn-debt-item').addEventListener('click', function () { openDebt(null); });
+  $('tbody-debt').addEventListener('click', async function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var it = debt.items.find(function (x) { return x.id === (b.dataset.editd || b.dataset.deld); });
+    if (b.dataset.editd) openDebt(it);
+    if (b.dataset.deld) {
+      if (!confirm('Tirar "' + it.descricao + '" da dívida?')) return;
+      try { await api('DELETE', '/api/admin/debt?id=' + encodeURIComponent(it.id)); toast('Item removido da dívida.'); refreshMachines(); } catch (ex) { toast(ex.message); }
+    }
+  });
+  $('form-debt').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var id = $('dbt-id').value;
+    try {
+      await api(id ? 'PUT' : 'POST', '/api/admin/debt', { id: id, descricao: $('dbt-desc').value, categoria: $('dbt-cat').value, valor: $('dbt-valor').value, data: $('dbt-data').value });
+      $('modal-debt').close(); toast(id ? 'Item atualizado.' : 'Item incluído na dívida.'); refreshMachines();
+    } catch (ex) { toast(ex.message); }
+  });
+
+  // ---------- editar / excluir ----------
+  function syncEditType() {
+    var venda = $('edit-type').value === 'Venda';
+    $('edit-cat-wrap').hidden = venda; $('edit-prod-wrap').hidden = !venda;
+    $('edit-client-label').textContent = venda ? 'Cliente' : 'Fornecedor';
+  }
+  $('edit-type').addEventListener('change', syncEditType);
+  function openEdit(id) {
+    var r = state.rows.find(function (x) { return x.id === id; }); if (!r) return;
+    $('edit-id').value = r.id; $('edit-date').value = r.data; $('edit-type').value = r.tipo;
+    $('edit-desc').value = r.descricao; $('edit-value').value = r.valor;
+    if (r.tipo === 'Custo') $('edit-cat').value = r.categoria;
+    $('edit-client').value = r.cliente || ''; $('edit-prod').value = r.produto || '';
+    $('edit-hint').textContent = r.custo_total != null ? 'Esta venda tem custo calculado de ' + brl(r.custo_total) + '. Mudar o valor recalcula o lucro.' : '';
+    syncEditType();
+    $('modal-edit').showModal();
+  }
+  $('form-edit').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    try {
+      await api('PUT', '/api/admin/finance', {
+        id: $('edit-id').value, data: $('edit-date').value, tipo: $('edit-type').value, descricao: $('edit-desc').value,
+        categoria: $('edit-cat').value, valor: $('edit-value').value, cliente: $('edit-client').value, produto: $('edit-prod').value,
+      });
+      $('modal-edit').close(); toast('Lançamento atualizado.'); refresh();
+    } catch (ex) { toast(ex.message); }
+  });
+  async function removeRow(id) {
+    var r = state.rows.find(function (x) { return x.id === id; });
+    if (!confirm('Excluir "' + (r ? r.descricao : 'este lançamento') + '"? Não dá para desfazer.')) return;
+    try { await api('DELETE', '/api/admin/finance?id=' + encodeURIComponent(id)); toast('Lançamento excluído.'); refresh(); }
+    catch (ex) { toast(ex.message); }
+  }
+
+  document.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { b.closest('dialog').close(); }); });
+
+  if (token) showApp();
+})();
+</script>
+</body>
+</html>
