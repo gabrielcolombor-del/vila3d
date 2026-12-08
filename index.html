@@ -378,7 +378,7 @@ footer .band{padding-block:28px}
       <p class="sub">Com isso a gente devolve o orçamento e o prazo da amostra. Atendemos empresas de toda a Grande Vitória e enviamos para o resto do Brasil.</p>
     </div>
     <div class="contact">
-      <a class="row" href="https://wa.me/5527988096352"><span>WhatsApp</span><span>(27) 98809-6352</span></a>
+      <a class="row" href="https://wa.me/5527993094975"><span>WhatsApp</span><span>(27) 99309-4975</span></a>
       <a class="row" href="mailto:vilavelha3d@gmail.com"><span>E-mail</span><span>vilavelha3d@gmail.com</span></a>
       <a class="row" href="https://instagram.com/"><span>Instagram</span><span>@vila3d</span></a>
       <p class="note" style="color:#9aa3ab">📍 Vila Velha, ES</p>
@@ -454,7 +454,7 @@ function render(){
   const r=document.getElementById('qtd');r.style.setProperty('--p',(S.q/7*100)+'%');
   const nC=S.two?4:3;const cores=S.c.slice(0,nC).map((c,i)=>CAM[i]+' '+FIL[c][0].toLowerCase()).join(', ');
   const msg=`Olá! Gerei uma prévia de chaveiro no site da Vila3D e quero um orçamento.\n${S.src==='logo'?'Logo: '+S.logoName+' (vou enviar o arquivo aqui)':'Nome: '+(S.nome||'-')}\nFormato: ${FORMA.find(f=>f[0]===S.forma)[1]}\nCores: ${cores}\nQuantidade: ${q} un\nPodemos conversar sobre referências?`;
-  document.getElementById('wa').href='https://wa.me/5527988096352?text='+encodeURIComponent(msg);
+  document.getElementById('wa').href='https://wa.me/5527993094975?text='+encodeURIComponent(msg);
   document.querySelectorAll('#fmt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.forma));
   document.querySelectorAll('#cores .sw').forEach((g,i)=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.c[i])));
   document.querySelectorAll('#cores .lrow').forEach((r,i)=>{if(i===3)r.hidden=!S.two;});
